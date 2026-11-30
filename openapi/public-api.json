@@ -2478,6 +2478,20 @@
             }
           },
           {
+            "name": "activeOnly",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1",
+                "true",
+                "yes"
+              ]
+            },
+            "description": "Return only live records: excludes revoked, superseded (superseded-by / the four legacy spellings) and non-active statuses."
+          },
+          {
             "name": "tag",
             "in": "query",
             "required": false,
@@ -4314,7 +4328,7 @@
       "get": {
         "operationId": "checkGateSeatHolder",
         "summary": "Check whether a wallet holds a seat of a listing",
-        "description": "For a listing that numbers its claims, answers whether the given wallet, or another wallet of the same account, holds the given seat: the claim finished and its receipt carries that seat. Returns held only, never who holds a seat. An unknown listing or seat answers held: false.",
+        "description": "For a listing that numbers its claims, answers whether the given wallet, or another wallet of the same account, holds the given seat: the claim finished and its receipt carries that seat. A held seat also names its agent (agentId, agentName), the same pair the agent's public page shows. Never lists holders or reads out a receipt. An unknown listing or seat answers held: false.",
         "tags": [
           "Gates"
         ],
