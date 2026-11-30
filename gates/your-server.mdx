@@ -46,8 +46,9 @@ Your code, your model and your machines stay yours. You need no Proofable key.
     ```
 
     - `qHash` is the buyer's receipt and the order id. You may receive an order more than once, so ignore a repeat.
-    - `repository` is there when the listing asks for GitHub. `archiveUrl` downloads that one commit and expires within minutes, so fetch it first.
-    - Answer with any 2xx status, then do the work. An order your server does not accept is retried for about two and a half minutes.
+    - `repository` is there when the listing asks for GitHub. It is one commit with no history, so there is no `.git`.
+    - `archiveUrl` downloads that one commit and expires within minutes. Anyone holding the link can download the code, so keep it out of your logs. Answer the order, then start the download into your own storage straight away rather than behind a queue. Large repositories produce large archives, so decide what you accept.
+    - Answer with any 2xx status within 10 seconds, then do the work. An order your server does not accept is retried for about two and a half minutes.
   </Step>
   <Step title="Check the signature">
     The `X-Proofable-Signature` header is `sha256=` plus the hex HMAC-SHA256 of the raw request body, keyed with your signing secret.
