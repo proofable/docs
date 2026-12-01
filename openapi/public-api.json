@@ -1159,8 +1159,7 @@
       "VerifierData_nft_ownership": {
         "type": "object",
         "required": [
-          "contractAddress",
-          "tokenId"
+          "contractAddress"
         ],
         "oneOf": [
           {
@@ -1185,7 +1184,8 @@
           },
           "tokenId": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "One token. Omit for ERC721 to accept any token from the collection; required for ERC1155."
           },
           "tokenType": {
             "type": "string",

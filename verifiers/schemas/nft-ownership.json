@@ -36,6 +36,7 @@
       "type": "string"
     },
     "tokenId": {
+      "description": "One token. Omit for ERC721 to accept any token from the collection; required for ERC1155.",
       "minLength": 1,
       "type": "string"
     },
@@ -49,8 +50,7 @@
     }
   },
   "required": [
-    "contractAddress",
-    "tokenId"
+    "contractAddress"
   ],
   "title": "nft-ownership",
   "type": "object"
