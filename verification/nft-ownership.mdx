@@ -1,7 +1,7 @@
 ---
 title: NFT holder
 sidebarTitle: NFT
-description: "Confirm a wallet holds a specific NFT before you grant access."
+description: "Confirm a wallet holds an NFT from a collection, or one specific NFT, before you grant access."
 icon: image
 ---
 
@@ -14,13 +14,24 @@ Lookup. Proofable reads on-chain ownership.
 | Field | Required | Notes |
 |------|----------|-------|
 | `contractAddress` | Yes | NFT contract or mint |
-| `tokenId` | Yes | Token ID |
+| `tokenId` | For ERC1155 | One token. Leave it out on ERC721 to accept any token from the collection |
 | `chainId` or `chain` | Yes | Chain ID or CAIP-2 chain |
 | `tokenType` | No | `erc721` (default) or `erc1155` |
 | `ownerAddress` | No | Wallet to check; defaults to the signer |
 | `blockNumber` | No | Check ownership at a specific block |
 
-## Example
+## Examples
+
+Any token from the collection (ERC721):
+
+```json
+{
+  "contractAddress": "0x...",
+  "chainId": 8453
+}
+```
+
+One specific token:
 
 ```json
 {
