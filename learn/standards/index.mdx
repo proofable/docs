@@ -19,8 +19,11 @@ A signed CAIP-380 envelope proves who signed and that the statement is unchanged
 | --- | --- | --- | --- | --- |
 | CAIP-2 / CAIP-10 | Network and account identifiers | Accounts, agents, and profiles use the same chain and account IDs | Available | [Portable proofs](/learn/standards/caip-380), [Discover agents](/agents/named-agent-card) |
 | CAIP-380 Portable Proof | A wallet-signed request format with a stable proof ID | Wallet-signed Proofable checks use this format; Proofable also signs statements about its own results | Draft; Review proposed | [CAIP-380 spec](https://standards.chainagnostic.org/CAIPs/caip-380), [Portable proofs](/learn/standards/caip-380), [Examples](https://github.com/proofable/sdk/tree/main/examples/caip-380) |
+| DID (`did:pkh`) | One identifier for an account on any chain | Every profile and agent is addressed by a `did:pkh` built from its account | Available | [Agent identity](/agents/agent-identity) |
+| EIP-191, EIP-1271, EIP-6492, Ed25519 | How a wallet or smart account signs | Each proof records its signature method. Smart accounts are checked with EIP-1271, including accounts not yet deployed (EIP-6492). Ed25519 covers Solana and NEAR | Available | [Portable proofs](/learn/standards/caip-380) |
+| Passkeys (WebAuthn) | Sign-in without a password | People sign in to Proofable and to apps that use it with a passkey | Available | [Hosted Verify](/verification/hosted) |
 | MCP | Tools and context for any MCP client | Hosted MCP carries profile, proofs, listings, permissions, and checks before sensitive tools run | Available | [MCP setup](/mcp/setup) |
-| OAuth / OIDC | Sign-in for people and MCP clients | Hosted MCP and app Connect | Available | [MCP setup](/mcp/setup) |
+| OAuth / OIDC | Sign-in for people and MCP clients | Hosted MCP and app Connect. MCP clients use the authorization code flow with PKCE (S256), resource indicators (RFC 8707), protected resource metadata (RFC 9728) and issuer identification (RFC 9207) | Available | [MCP setup](/mcp/setup) |
 | ACP | Client to an agent session | Optional self-hosted session (OpenCode, Hermes, Claude ACP). Hosted jobs stay on Proofable | Works with | [Private cloud agents](/deployment/private-cloud) |
 | Enterprise Agent SSO | App access for agents with an active user | Keep Okta or your IdP. Proofable records agent limits and runs background jobs those systems do not cover | Works with | [Agents](/agents) |
 | A2A | Agent discovery cards | Public cards show who the agent is and who approved it | Available | [Platform A2A card](https://proofable.me/.well-known/a2a/agent-card.json), [Discover agents](/agents/named-agent-card) |
@@ -30,6 +33,16 @@ A signed CAIP-380 envelope proves who signed and that the statement is unchanged
 | ERC-8004 | Public agent discovery | Proofable is registered in the Identity Registry and keeps its own proof and permission model | Registered on Base (agent 1135859) | [Platform metadata](https://proofable.me/.well-known/agent-card.json), [Discover agents](/agents/named-agent-card) |
 | x402 | Pay for a single HTTP call | Payment settles the call. Proofable can still require a current proof before the call proceeds | Available | [Pay per call](/gates/pay-per-call) |
 | Phala | Confidential compute | Hosted AI can run in a Phala-backed confidential environment. The same proofs work on a private deploy | Available | [Private cloud agents](/deployment/private-cloud) |
+
+## Risk and governance frameworks
+
+Each framework below is mapped to a tested result, so a reviewer can follow every row to its evidence. A mapping is not a certification.
+
+| Framework | What is mapped | See |
+| --- | --- | --- |
+| NIST AI RMF 1.0 | GOVERN, MAP, MEASURE and MANAGE controls for agents acting on someone's behalf | [EU AI Act and NIST AI RMF](https://proofable.me/compliance/eu-ai-act-nist) |
+| OWASP Top 10 for Agentic Applications | ASI01 to ASI10, with the test behind each control | [OWASP Agentic Top 10](https://proofable.me/compliance/owasp-agentic-top-10) |
+| EU AI Act, Articles 12 and 14 | Record-keeping and human oversight for each agent action | [EU AI Act and NIST AI RMF](https://proofable.me/compliance/eu-ai-act-nist) |
 
 ## Related standards by layer
 
