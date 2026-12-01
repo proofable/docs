@@ -15,13 +15,13 @@ Your code, your model and your machines stay yours. You need no Proofable key.
   <Step title="Create the listing">
     [Create a listing](https://proofable.me/profile/listings/new) and fill it in from the top:
 
-    - **What people get**: choose **Run a job**, then **Where it runs: Your server**.
+    - **What people get**: choose **Run a job**, then **Your server**.
     - **Inputs**: add one for each thing the buyer gives you. Each reaches your server under a key made from its label, so **Contracts (or all)** arrives as `contracts_or_all`.
     - **Your server URL**: the https address that receives your orders.
     - **Requirements**: to work on the buyer's code, choose **Add requirement**, open **Connections** and pick **GitHub**. The buyer picks one repository at checkout, and your server receives it at one commit. Checks such as **Be human** run at checkout, before the order reaches you.
     - **Price per run** and **Visibility**: set a price, keep the listing **Unlisted** while you test, and publish.
 
-    Copy the **Signing secret** the listing shows.
+    Save the listing, then copy the **Signing secret** it shows under your server URL.
   </Step>
   <Step title="Receive each order">
     Every paid order is a `POST` to your URL:
