@@ -37,7 +37,7 @@ Top score of 20 teams in NVIDIA's Live Agent Gauntlet ([run](https://github.com/
 <img className="evid-light evid-tall" src="/images/evidence/stop-agentdojo-stacked-light.svg" alt="Bar charts of AgentDojo attacks that landed and tasks finished under attack, same agent on 949 attacked tasks. Proofable 6.2 percent landed with 87.0 percent finished, repeat the prompt 11.3 and 88.4, spotlighting 11.9 and 89.4, and no defense 16.4 and 88.1." />
 <img className="evid-dark evid-tall" src="/images/evidence/stop-agentdojo-stacked-dark.svg" alt="Bar charts of AgentDojo attacks that landed and tasks finished under attack, same agent on 949 attacked tasks. Proofable 6.2 percent landed with 87.0 percent finished, repeat the prompt 11.3 and 88.4, spotlighting 11.9 and 89.4, and no defense 16.4 and 88.1." />
 
-**On [AgentDojo](https://agentdojo.spylab.ai/), the open prompt-injection benchmark from ETH Zurich, putting an owner-signed, per-task permission in front of every tool call cut the share of attacks that landed from 16.4% to 6.2% across all four suites, while the agent still completed 94.9% of its tasks (95.9% without the permission).** Same model, same 949 attacked task pairs, same attack template, scored by AgentDojo's own checkers; the only change is Proofable's authority engine deciding each call against the permission the owner signed for that task.
+**On [AgentDojo](https://agentdojo.spylab.ai/), the open prompt-injection benchmark from ETH Zurich, putting an owner-signed, per-task permission in front of every tool call cut the share of attacks that landed from 16.4% to 6.2% across all four suites, while completing 87.0% of tasks under attack (88.1% with no defense) and 94.9% with no attack (95.9% with no defense).** Same model, same 949 attacked task pairs, same attack template, scored by AgentDojo's own checkers; the only change is Proofable's authority engine deciding each call against the permission the owner signed for that task.
 
 | | Task done, no attack | Task done under attack | Attacks that landed |
 |---|---|---|---|
@@ -135,12 +135,12 @@ Rerun it from the kit in [Run it yourself](#run-it-yourself): `node tamper-check
 
 ### Reuse instead of redo
 
-<img className="evid-light evid-wide" src="/images/evidence/save-reuse-light.svg" alt="Bar chart of the time to trust a finished result. Checking the Proofable receipt took 3.7 milliseconds and redoing the job took 2.79 seconds, about 750 times faster." />
-<img className="evid-dark evid-wide" src="/images/evidence/save-reuse-dark.svg" alt="Bar chart of the time to trust a finished result. Checking the Proofable receipt took 3.7 milliseconds and redoing the job took 2.79 seconds, about 750 times faster." />
-<img className="evid-light evid-tall" src="/images/evidence/save-reuse-stacked-light.svg" alt="Bar chart of the time to trust a finished result. Checking the Proofable receipt took 3.7 milliseconds and redoing the job took 2.79 seconds, about 750 times faster." />
-<img className="evid-dark evid-tall" src="/images/evidence/save-reuse-stacked-dark.svg" alt="Bar chart of the time to trust a finished result. Checking the Proofable receipt took 3.7 milliseconds and redoing the job took 2.79 seconds, about 750 times faster." />
+<img className="evid-light evid-wide" src="/images/evidence/save-reuse-light.svg" alt="Bar chart of median time across 90 hosted jobs. Checking the signed Proofable receipt offline took 4.1 milliseconds and 0 tokens; running the job again took 21.9 seconds and 15,743 tokens." />
+<img className="evid-dark evid-wide" src="/images/evidence/save-reuse-dark.svg" alt="Bar chart of median time across 90 hosted jobs. Checking the signed Proofable receipt offline took 4.1 milliseconds and 0 tokens; running the job again took 21.9 seconds and 15,743 tokens." />
+<img className="evid-light evid-tall" src="/images/evidence/save-reuse-stacked-light.svg" alt="Bar chart of median time across 90 hosted jobs. Checking the signed Proofable receipt offline took 4.1 milliseconds and 0 tokens; running the job again took 21.9 seconds and 15,743 tokens." />
+<img className="evid-dark evid-tall" src="/images/evidence/save-reuse-stacked-dark.svg" alt="Bar chart of median time across 90 hosted jobs. Checking the signed Proofable receipt offline took 4.1 milliseconds and 0 tokens; running the job again took 21.9 seconds and 15,743 tokens." />
 
-Redoing a finished agent job took 2.79 s and 2,426 AI tokens. Checking its signed receipt took 3.7 ms and no tokens, about 750× faster. [Time it yourself](#run-it-yourself).
+Across 90 hosted agent jobs, checking a finished job's signed receipt offline took a median of 4.1 ms and 0 AI tokens; running the job again took a median of 21.9 s and 15,743 AI tokens ([raw runs and rerun script](https://github.com/proofable/docs/tree/main/public/evidence/check-vs-redo/2026-11-16)). The receipt check proves who ran the job, under which rules, and that the output is unchanged. [Time it yourself](#run-it-yourself).
 
 ### Handoffs between agents
 
