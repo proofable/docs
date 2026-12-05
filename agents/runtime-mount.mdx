@@ -30,7 +30,7 @@ Run it in the project. If the host is not connected yet, run `proofable setup` f
 
 ## Assistant tool
 
-When signed in, call **`proofable_agent_mount`** with `agentId`, `agentWallet`, or the identity proof ID in `identityQHash`.
+When signed in, call **`proofable_agent_mount`** with `agentId`, `agentWallet`, or the identity proof ID in `identityQHash`. The bundle carries `ownerFacts`, the owner's canonical business record, when the signed-in account controls the agent; a visitor mounting a public agent gets the identity and permissions only.
 
 Suggested order:
 
