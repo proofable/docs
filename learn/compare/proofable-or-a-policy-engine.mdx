@@ -1,11 +1,13 @@
 ---
 title: "Proofable or a policy engine for agent authorization"
 sidebarTitle: "Proofable or a policy engine"
-description: "A policy engine applies your rules. Proofable adds delegation, spend caps, expiry and instant revoke, plus a receipt any system verifies offline."
+description: "Agent authorization needs more than rules. Proofable adds agent identity, owner delegation, spend caps, expiry, revoke and a signed receipt any system verifies offline."
 icon: scale-balanced
 ---
 
-Keep your rules in your policy engine. Add Proofable when an agent runs somewhere you don't own, when more than one party relies on the outcome, or when someone outside your system has to trust the decision. A policy engine with a log is enough only when one team owns the rules, every caller, and everyone who reads the log.
+A policy engine answers one question, whether a rule allows the call. Agent authorization has to answer four questions. Who is the agent, who does it act for, does that permission still hold right now, and what did it actually do? Proofable answers all four. Before the tool runs, the agent's current permission decides whether the call runs, waits for approval or stops. After it runs, a signed receipt records what happened, and another agent, a customer or an auditor can check it without access to your logs.
+
+Already run a policy engine? Keep it. Proofable works beside it and adds the agent identity, delegation and evidence it does not carry.
 
 ## What each one answers
 
@@ -40,7 +42,7 @@ Your engine can still run before or after this check. [Standards and interoperab
     Check once and reuse the result.
   </Card>
   <Card title="Prove what happened" icon="receipt" href="/use-cases/prove-what-happened">
-    Keep a record of each decision.
+    Signed evidence for each decision.
   </Card>
   <Card title="Benchmark" icon="chart-simple" href="/benchmark">
     Every benchmark, with its scope and how to rerun it.

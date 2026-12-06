@@ -1,11 +1,11 @@
 ---
 title: "Agents"
 sidebarTitle: "Agents"
-description: "Give each agent its own identity and limits. The controls stay with the agent across models, tools, runtimes, and MCP."
+description: "Give each AI agent its own identity, scoped permissions, spend caps, human approval and a signed record of what it did. The controls follow the agent across models, tools, runtimes and MCP clients."
 icon: robot
 ---
 
-Stop an agent from doing what you did not allow.
+Each agent gets its own identity, the limits you set, and a signed record of what it did. Before a sensitive tool call, its current permission decides whether the call runs, waits for approval or stops.
 
 ## What an agent gets
 
@@ -37,7 +37,7 @@ The agent lives on your signed-in profile by default. Ask for a dedicated spend 
 - **Your servers.** Point the runtime at the same endpoint with an [access key](/deployment/access-keys), or deploy to a [private cloud](/deployment/private-cloud).
 - **Other apps and marketplaces.** Each agent has a public card that others can check before they trust it. [Discover agents](/agents/named-agent-card)
 
-Keep your model, runtime, and enterprise sign-in such as Okta. Proofable keeps the agent's identity, approved tools, current permissions, and proofs available to supported clients.
+Keep your model, runtime and enterprise sign-in such as Okta. The agent's identity, approved tools, current permissions and proofs load into any MCP client with one command.
 
 ## Where permissions are enforced
 
@@ -46,7 +46,7 @@ Keep your model, runtime, and enterprise sign-in such as Okta. Proofable keeps t
 | Chat and jobs on Proofable | Enforces permissions, tool access, and proof checks |
 | Your app, calling the agent | Runs the turn as the agent and checks every tool call against its permission |
 | MCP clients | Loads the agent's rules and context. Start a new session after you mount. |
-| Your workers and backends | Returns the permission bundle for your code to enforce |
+| Your workers and backends | Returns the agent's current permissions, and your code enforces each decision with one call |
 
 ## Guides
 

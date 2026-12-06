@@ -1,11 +1,11 @@
 ---
 title: Agent identity
 sidebarTitle: Identity
-description: Give an agent a name on your profile. Identity alone grants no extra spend power.
+description: "Give every AI agent its own verifiable identity, tied to the owner it works for, that other apps and marketplaces can check before they trust it."
 icon: id-card
 ---
 
-Create or import an agent identity linked to your profile. Listed `skills` are descriptive metadata; connect MCP servers separately.
+Give an agent its own identity, separate from yours and from every other agent. The identity names the agent, its account and the profile that owns it, and every permission, check and receipt the agent collects points back to it. Listed `skills` describe the agent; connect MCP servers separately.
 
 **Verifier ID:** `agent-identity`
 
@@ -95,7 +95,7 @@ Full schema: [`agent-identity.json`](https://github.com/proofable/docs/blob/main
 
 ## Result
 
-You get a proof **`qHash`**, signed by the agent address. This registers identity only. Add [`agent-delegation`](./agent-delegation) for permissions.
+You get a proof **`qHash`**, signed by the agent address. Identity says who the agent is and never grants authority by itself. Add [`agent-delegation`](./agent-delegation) to set what it may do.
 
 ## Check status
 

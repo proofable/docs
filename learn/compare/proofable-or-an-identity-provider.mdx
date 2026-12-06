@@ -1,7 +1,7 @@
 ---
 title: "Proofable or an identity provider for agent access"
 sidebarTitle: "Proofable or an IdP"
-description: "Proofable can serve as sign-in and as the authority check. An identity provider decides once; Proofable decides whether each action may run, and records it."
+description: "An identity provider signs the agent in once. Proofable gives the agent its own identity and owner, decides whether each action may run, and records the decision."
 icon: scale-balanced
 ---
 
@@ -12,7 +12,7 @@ icon: scale-balanced
 
 ## Which to use
 
-Use Proofable when an agent acts on its own schedule, when the permission check has to happen at each call, or when a customer, auditor, or downstream agent must confirm the decision afterwards. Proofable can also be the sign-in. One account across every app, with passkeys, email codes, social accounts and wallets, and each check a person passed reused instead of repeated. Keep an existing identity provider only when an organization requires it, and let it issue the session while Proofable decides what runs under it. An identity provider alone covers only agents that act inside a signed-in person's session and never need a spend cap, an expiry, or a record of the action.
+An identity provider answers who signed in. Agents need more than that. Proofable gives each agent its own identity tied to the owner it works for, checks its permission at every call, including jobs that run on a schedule, and leaves a signed record a customer, auditor or downstream agent can verify afterwards. Proofable also handles sign-in. One account across every app, with passkeys, email codes, social accounts and wallets, and each check a person passed reused instead of repeated. If your organization already runs an identity provider such as Okta, keep it for the session and let Proofable decide what runs under it. An identity provider by itself covers only agents that act inside a signed-in person's session and never need a spend cap, an expiry, or a record of the action.
 
 OAuth grants an app access to an account. Proofable records what a person or an organization proved, what an agent may do, and what actually happened, for anyone who needs to check it later without repeating the work.
 

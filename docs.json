@@ -1,6 +1,7 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "name": "Proofable Docs",
+  "description": "Identity, authorization and runtime enforcement for AI agents. Each agent gets its own identity and owner, scoped permissions with spend caps, human approval, expiry and revoke, and a signed audit record of what it did. Proofable enforces the permission before every tool call in its own runs, and one SDK call does the same in yours.",
   "theme": "mint",
   "logo": {
     "light": "/images/proofable-mark.svg",
