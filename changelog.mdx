@@ -15,6 +15,23 @@ Published APIs and verifier schemas may change between minor versions. Breaking 
 </Note>
 
 <Update
+  label="December 1, 2026"
+  description="ChatGPT"
+  tags={["MCP"]}
+  rss={{
+    title: "ChatGPT hands work to your agents",
+    description: "Proofable in ChatGPT now serves 14 of the 18 tools: give an agent a job, follow it, approve or stop it, and revoke its permission from the chat."
+  }}
+>
+## ChatGPT hands work to your agents
+
+- **Jobs in ChatGPT.** The ChatGPT plugin now serves 14 of the [18 tools](/mcp/tools). Give an agent a job, follow the run, approve or deny a run that waits for you, and cancel it, all from the chat.
+- **Revoke from the chat.** Revoking a permission in ChatGPT stops the agent's running job and refuses the next one.
+- **Checks finish on a hosted page.** The check catalog and the three tools that run a check inside the chat stay off ChatGPT. `proofable_verify_or_guide` returns the hosted link instead.
+- **Upgrade:** nothing to install. Reconnect Proofable in ChatGPT if your tool list looks old.
+</Update>
+
+<Update
   label="November 17, 2026"
   description="MCP 0.1.11"
   tags={["MCP"]}
