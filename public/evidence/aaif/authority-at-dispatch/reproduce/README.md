@@ -52,8 +52,13 @@ omits it, including the CAIP's own test vectors.
 
 ## Not measured
 
-How long a revocation takes to reach the check, and the effect at the target: effects are recorded
-as the service observed them.
+The service enforces a bound on revocation: a running job re-reads its grant every 15 seconds and
+stops after two reads that no longer permit the action, so it stops within 30 seconds of the
+revocation, plus the time the attempt takes to end. A grant that cannot be confirmed for 60 seconds
+stops the job anyway ([how the records show it](https://docs.proofable.me/run-the-chain)).
+
+What a run does not record is the time from a revocation to that stop on the runner's own clock, or
+the effect at the target: effects are recorded as the service observed them.
 
 ## Typed outcomes, typed cost and the grading scope
 
