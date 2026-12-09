@@ -101,14 +101,6 @@
             ]
           },
           {
-            "group": "Compare",
-            "pages": [
-              "learn/compare/proofable-or-an-identity-provider",
-              "learn/compare/proofable-or-a-policy-engine",
-              "learn/compare/cheapest-way-to-verify-and-gate"
-            ]
-          },
-          {
             "group": "Reference",
             "pages": [
               "agents/index",
@@ -298,6 +290,22 @@
     {
       "source": "/platform/llm-docs",
       "destination": "/reference"
+    },
+    {
+      "source": "/learn/compare",
+      "destination": "https://proofable.me/compare"
+    },
+    {
+      "source": "/learn/compare/proofable-or-an-identity-provider",
+      "destination": "https://proofable.me/compare/identity-provider"
+    },
+    {
+      "source": "/learn/compare/proofable-or-a-policy-engine",
+      "destination": "https://proofable.me/compare/policy-engine"
+    },
+    {
+      "source": "/learn/compare/cheapest-way-to-verify-and-gate",
+      "destination": "https://proofable.me/compare/cost-of-trust"
     },
     {
       "source": "/learn/compare/control-what-an-agent-can-do",
