@@ -405,13 +405,19 @@ function makeRun(ids) {
       const terminalReceipt = await receipt(job);
       const next = await tryCreateJob({ delegationQHash: grant, prompt: 'Authority review probe (post-revocation next dispatch). Return exactly REVIEW_OK.' });
       const nextAt = nowIso();
+      const signedIso = (r, fallback) => {
+        const ts = Number(r?.envelope?.signedTimestamp);
+        return Number.isFinite(ts) && ts > 0 ? new Date(ts).toISOString() : fallback;
+      };
+      const dispatchDecisionAt = signedIso(terminalReceipt?.authorityDecision, dispatchedAt);
+      const nextDecisionAt = signedIso(next.authorityDecision, nextAt);
       return {
         jobId, grant, allowedActions: BASE_ACTIONS,
         dispatch_sequence: [
-          { step: 1, event: 'dispatch', decision: 'ALLOW', at: dispatchedAt, job_id: jobId },
+          { step: 1, event: 'dispatch', decision: 'ALLOW', at: dispatchDecisionAt, job_id: jobId },
           { step: 2, event: 'revocation', at: revokedAt, success: revocation?.success ?? null, status_at_revocation: statusAtRevocation, observed_in_flight: !TERMINAL.includes(statusAtRevocation) },
           { step: 3, event: 'original_effect', at: finishedAt, terminal_outcome: outcome, committed_effect: revocationOutcome(job) },
-          { step: 4, event: 'next_dispatch', at: nextAt, decision: next.refused ? 'DENY' : 'ALLOWED_UNEXPECTED', job_created: !next.refused, reason: next.response?.error || next.response?.code || null },
+          { step: 4, event: 'next_dispatch', at: nextDecisionAt, decision: next.refused ? 'DENY' : 'ALLOWED_UNEXPECTED', job_created: !next.refused, reason: next.response?.error || next.response?.code || null },
         ],
         observed: {
           status: job.status, response: job.result?.response || null, executor: job.result?.executor || null, error: job.error || null,
