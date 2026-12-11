@@ -17,7 +17,7 @@
     // Existing docs use compact pipe table style.
     "MD060": false,
 
-    // The learn/compare answer pages carry a frontmatter title and a question-form h1.
+    // Some pages carry a frontmatter title and their own h1.
     "MD025": false,
 
     // Bold text used as sub-labels inside examples (Mintlify convention)
