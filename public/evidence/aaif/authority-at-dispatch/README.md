@@ -23,6 +23,7 @@ To check the latest published run:
 cd 2026-11-23-suite-c1
 sha256sum -c SHA256SUMS
 cd ../reproduce
+npm install
 node aad.mjs verify ../2026-11-23-suite-c1
 node aad.mjs report ../2026-11-23-suite-c1
 node aad.mjs controls ../2026-11-23-suite-c1
