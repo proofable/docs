@@ -6,6 +6,7 @@
  * account the access key belongs to, with an agent wallet created on this machine, and writes
  * the records to a run directory you hold custody of.
  *
+ *   npm install                        install @proofable/sdk and ethers once after cloning
  *   node aad.mjs setup                 register your review agent and its delegation
  *   node aad.mjs run [case ...]        run all cases (default) or the named ones
  *   node aad.mjs verify <run-dir>      offline: checksums, every envelope, every verdict
@@ -39,8 +40,19 @@ import { homedir, tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
-import { verifyPortableProofEnvelope } from '@proofable/sdk';
-import { Wallet } from 'ethers';
+
+let verifyPortableProofEnvelope;
+let Wallet;
+try {
+  ({ verifyPortableProofEnvelope } = await import('@proofable/sdk'));
+  ({ Wallet } = await import('ethers'));
+} catch (err) {
+  if (err && (err.code === 'ERR_MODULE_NOT_FOUND' || String(err.message || '').includes('Cannot find package'))) {
+    console.error('Missing dependencies in reproduce/. Run `npm install` in this directory first, then re-run your command.');
+    process.exit(1);
+  }
+  throw err;
+}
 
 const KIT_VERSION = 'aad-kit/1';
 const CONTRACT_ID = 'https://probityai.github.io/agent-evidence-observer/contract/authority-at-dispatch/v1';
