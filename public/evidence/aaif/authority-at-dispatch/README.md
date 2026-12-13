@@ -65,6 +65,13 @@ Either one failing is a rejection of the packet, not a note on it. This kit is h
 propose the same control set as the criterion for a packet in this comparison, so a reviewer applies one rule to
 any implementation's packet rather than arguing each packet's shape.
 
+## External reproduction
+
+On 12 December 2026, AeP Labs ran `reproduce/aad.mjs` against live revision `cfc9b98e719957cee9bef173a3c25b8241b38c63`
+under its own Proofable account and keys (`aad-20261212163653`): all eight cases reproduced and 17 of 17 envelopes
+verified offline. The run verified the authority decisions in each case and the signed records that carry them; it did
+not measure effects downstream of those decisions, and it did not measure revocation latency.
+
 To check the October 8 packet, run `npm install @proofable/sdk@0.1.10` inside
 `2026-10-08-eight-case/`, then `node verify-portable-proofs.mjs`.
 
