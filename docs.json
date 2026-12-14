@@ -50,13 +50,13 @@
     "metatags": {
       "theme-color": "#F5F4F1",
       "color-scheme": "light dark",
-      "og:image": "https://docs.proofable.me/images/og-default.png",
+      "og:image": "https://proofable.me/og/docs",
       "og:image:width": "1200",
       "og:image:height": "630",
       "og:type": "website",
       "og:site_name": "Proofable Docs",
       "twitter:card": "summary_large_image",
-      "twitter:image": "https://docs.proofable.me/images/og-default.png"
+      "twitter:image": "https://proofable.me/og/docs"
     }
   },
   "navbar": {

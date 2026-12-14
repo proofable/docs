@@ -87,6 +87,23 @@ That address is the receipt signer named in the registration document published 
 [`docs/public/evidence/registry`](https://github.com/proofable/docs/tree/main/public/evidence/registry),
 together with the registry read that binds the document to Proofable's on-chain agent identity.
 
+## Known drift in the published packets
+
+Two fields in the October and November packets were written by the projection script rather than read
+from the records it disclosed, so a reviewer meets a contradiction before reaching the evidence:
+
+- `manifest.json` → `authority_policy_version` declares `authority-policy.v1` in every packet, while the
+  signed authority decisions those packets disclose carry `authority-policy.v2`. The decisions are the
+  evidence; the manifest field is stale. The projection script now reads the version from the disclosed
+  decisions, so a packet rebuilt from this commit declares the version its receipts actually name.
+- No canonical policy digest is emitted. The version identifies the policy but does not bind the exact
+  rule set that produced a decision, so a reader cannot prove which rule text was evaluated. Emitting a
+  `policyDigest` is tracked as a protocol change and is not claimed here.
+
+Published packets are left byte-identical on purpose. Their `SHA256SUMS` are what an outside reviewer
+reproduces, and rewriting a verified packet to fix a label would invalidate the reproduction to correct
+a caption. Read the signed decision, not the manifest field.
+
 ## Settings
 
 | Variable | Default | Purpose |
