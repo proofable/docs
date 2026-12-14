@@ -1,0 +1,33 @@
+{
+  "did": "did:pkh:solana:mainnet:6W73aD1ifYBeV3iDHup9ZbKwSe14efjeUiQsB3QQ39xV",
+  "walletAddress": "6W73aD1ifYBeV3iDHup9ZbKwSe14efjeUiQsB3QQ39xV",
+  "verifierIds": [
+    "agent-delegation"
+  ],
+  "data": {
+    "decision": "allow",
+    "agent": "did:pkh:eip155:8453:0x8f2f6d2b0a1b4f3c9d5e7a8b6c4d2e0f1a3b5c7d",
+    "action": "tool_call",
+    "tool": "stripe.create_refund",
+    "scope": "refunds",
+    "spend": {
+      "amount": "25.00",
+      "asset": "USDC",
+      "chain": "eip155:8453"
+    },
+    "policy": {
+      "gate": "refunds-under-50",
+      "maxSpend": "50.00",
+      "expiresAt": 1797000600000
+    },
+    "reference": {
+      "type": "other",
+      "id": "enterprise-audit-sample"
+    }
+  },
+  "signedTimestamp": 1797000000000,
+  "chain": "solana:mainnet",
+  "signatureMethod": "ed25519",
+  "signature": "4Ke2xtPojkJaLf9ffN4CSKByZ8PuDeVGRbhnbFAbv2aaqLR1hfz26q9DB45GQu3UXLPHNemyoc67sSG8DbtpxEL",
+  "qHash": "0x9e23e5af9985d4593f958b4c7b0ef0c1f02c333dffcea9293eedfc69960e8399"
+}
