@@ -734,6 +734,15 @@ const citedRecords = (row) => [
 async function verifyV3(dir, checksumFailures, expectSigner) {
   let failures = checksumFailures;
   const manifest = readJsonFile(join(dir, 'manifest.json'));
+  // A published packet names its signer in the manifest. When it does, the pin is on
+  // by default: a verifier that only checks a signature against the address carried
+  // inside the same envelope has not established who signed it, and that is the gap a
+  // reviewer hits first. Passing --expect-signer overrides the declared address with
+  // the one you read out of band.
+  if (!expectSigner && manifest.signer_address) {
+    expectSigner = lower(String(manifest.signer_address));
+    console.log(`signer pin: ${expectSigner} (declared in the manifest; --expect-signer overrides)`);
+  }
   console.log(`run ${manifest.run_id}, revision ${manifest.deployed_revision || 'not named'}, custody ${manifest.custody}`);
   if (manifest.supersedes) {
     console.log(`supersedes ${manifest.supersedes}${manifest.correction ? ` — correction: ${manifest.correction.statement}` : ''}`);
