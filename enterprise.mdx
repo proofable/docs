@@ -39,7 +39,20 @@ Proofable is private and offchain by default, returns the smallest claim a decis
 
 ## Auditor evidence
 
-The [enterprise control mapping and post-quantum evidence packet](https://docs.proofable.me/evidence/enterprise-audit) maps SOC 2, ISO 27001, NIST 800-53, EU AI Act Article 12, and DORA requirements to the record our product produces. It ships two sample envelopes for the same decision, one classical and one with an ML-DSA-65 signature, plus a verification script you run on your own machine with no account.
+The [runnable enterprise control and post-quantum packet](https://github.com/proofable/docs/tree/main/public/evidence/enterprise-audit) ships two sample envelopes for the same decision, one classical Ed25519 and one hybrid FIPS 204 ML-DSA-65, a tampered copy that must fail, and a zero-dependency verification script (`node verify.mjs`) you run on your own machine with no account. Because signatures sit outside the `CAIP-380` canonical subset, both envelopes recompute to the exact same `SHAKE-256` `qHash` (`0x9e23e5af...`), allowing signature algorithms to rotate without reissuing historical records.
+
+| Framework | Control | Requirement | Proofable artifact | Offline check |
+|---|---|---|---|---|
+| SOC 2 | CC6.1, CC6.3 | Access granted, scoped, and revoked per identified agent | Signed delegation and per-action authority decision | Recompute `qHash` and run the 8-case reproduce kit |
+| SOC 2 | CC7.1 to CC7.4 | Tamper-evident activity logging and incident containment | Canonical `SHAKE-256` receipt and mid-flight job halt (18.7s measured) | Tampered sample fails on `qHash` and both signatures |
+| ISO 27001 | A.5.15 to A.5.17, A.8.2 to A.8.3, A.8.15 | Non-human identity lifecycle, secret protection, least privilege, logging | Owner-bound agent ID, vault-held credentials, pre-action veto, signed receipt | `node verify.mjs` (14 of 14 checks offline) |
+| NIST 800-53 | AC-2, AC-3, AC-6, AU-2, AU-9 | Account lifecycle, pre-dispatch enforcement, least privilege, audit integrity | Scoped delegation, pre-action spend/approval gate, canonical digest | Authority-at-dispatch suite and `SHA256SUMS` |
+| EU AI Act | Article 12 | Automatic event recording over high-risk system lifetime | Exportable per-decision receipts naming actor, scope, timestamp, outcome | Verify offline without calling Proofable |
+| DORA | Articles 28, 30 | ICT third-party register with independent audit and access rights | Portable records you hold and verify without vendor availability | Zero-network verification script |
+
+### Microsoft Entra and external MCP boundary
+
+Keep Entra Agent ID for identity and conditional access inside your tenant. Proofable governs the external boundary when a Copilot Studio, Azure AI Foundry, or custom agent calls a third-party MCP server or partner API, enforcing pre-action spend and scope limits, stopping running jobs on revoke, and returning a post-quantum-agile receipt your SIEM or Azure Monitor stores.
 
 ## Talk to us
 
