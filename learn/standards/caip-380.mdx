@@ -1,11 +1,11 @@
 ---
-title: Portable proofs
-sidebarTitle: Portable proofs
-description: "Move a verified result between apps without repeating the check, using the open CAIP-380 envelope."
+title: "CAIP-380 Portable Proof Standard and Offline Verification"
+sidebarTitle: "Portable proofs"
+description: "Verify signed agent decisions and identity proofs offline across chains with CAIP-380, SHAKE-256 qHash anchors, and FIPS 204 ML-DSA-65 signatures."
 icon: file-signature
 ---
 
-CAIP-380 is an open [ChainAgnostic](https://standards.chainagnostic.org/CAIPs/caip-380) standard at **Draft** status, with the move to Review [open with the editors](https://github.com/ChainAgnostic/CAIPs/pull/412), and Proofable is the reference implementation. Proofable emits the envelope in two forms, as a signed request from a wallet or as a Proofable-signed statement about its own result.
+CAIP-380 is an open [ChainAgnostic](https://standards.chainagnostic.org/CAIPs/caip-380) standard at **Draft** status, with the move to Review [open with the editors](https://github.com/ChainAgnostic/CAIPs/pull/412), and Proofable is the reference implementation. Proofable emits the envelope in two forms, as a signed request from a wallet or as a Proofable-signed statement about its own result, so any customer, auditor, or downstream agent can verify it offline in milliseconds without calling Proofable.
 
 The CAIP-380 specification text in this document is released under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). Reference implementation code, schemas, and fixtures elsewhere in this repository are Apache-2.0.
 
@@ -75,16 +75,26 @@ Use the [small EVM fixture](https://github.com/proofable/sdk/blob/main/examples/
 
 ## Signing profiles
 
-The envelope is chain-agnostic. Any chain with a CAIP-2 namespace and a signing scheme can produce a valid envelope. Proofable ships the profiles below and adds more as ecosystems publish signing specs.
+The envelope is chain-agnostic and algorithm-agile. Because signatures sit outside the canonical subset, classical and post-quantum signatures over the same record compute the exact same `SHAKE-256` `qHash` byte for byte. Any chain or key family with a published signing profile can participate without reissuing historical records.
 
-| Chain family | CAIP-2 example | Signature | Status | Offline fixture |
+| Profile | Identifier / Algorithm | Signature | Status | Offline fixture |
 |--|--|--|--|--|
-| EVM | `eip155:1` | EIP-191 / EIP-1271 / EIP-6492 | Live | [minimal-evm.json](https://github.com/proofable/sdk/blob/main/examples/caip-380/minimal-evm.json) |
+| EVM | `eip155:1` (any EVM CAIP-2) | EIP-191 / EIP-1271 / EIP-6492 | Live | [minimal-evm.json](https://github.com/proofable/sdk/blob/main/examples/caip-380/minimal-evm.json) |
 | Solana | `solana:mainnet` | Ed25519 | Live fixture | [minimal-solana.json](https://github.com/proofable/sdk/blob/main/examples/caip-380/minimal-solana.json) |
+| Post-quantum (NIST FIPS 204) | RFC 9964 `AKP`, COSE `-49` (`@proofable/sdk/pqc`) | ML-DSA-65 (standalone or hybrid) | Live in SDK v0.1.15 | [enterprise-audit packet](https://github.com/proofable/docs/tree/main/public/evidence/enterprise-audit) |
 | NEAR | `near:mainnet` | NEAR `near_sign` (Ed25519) | Profile defined by CAIP-2 namespace | Pending |
-| Other | Any CAIP-2 | Profile-specific | Add a profile when the ecosystem publishes a signing spec | Pending |
+| Other | Any CAIP-2 or key profile | Profile-specific | Add a profile when a signing spec is published | Pending |
 
-To add a profile, extend the SDK verifier with the chain's signature scheme and ship an offline fixture. The `qHash` canonicalization, six-line signer string, and CAIP-2 / CAIP-10 / `did:pkh` binding stay the same across every profile.
+### Verify a post-quantum ML-DSA-65 envelope offline
+
+```javascript
+import { verifyPortableProofEnvelopeMlDsa65 } from '@proofable/sdk/pqc';
+
+const result = verifyPortableProofEnvelopeMlDsa65(signedEnvelope);
+if (!result.valid) throw new Error(result.errors.join('; '));
+```
+
+Run the full zero-dependency check (`14 of 14` offline checks across classical Ed25519, hybrid ML-DSA-65, and tampered copies) from the [enterprise auditor packet](https://github.com/proofable/docs/tree/main/public/evidence/enterprise-audit). To add another profile, extend the SDK verifier with the signing scheme and ship an offline fixture. The `qHash` canonicalization, six-line signer string, and CAIP-2 / CAIP-10 / `did:pkh` binding stay identical across every profile.
 
 ## Freshness
 
@@ -92,4 +102,4 @@ Proofable rejects a new request if `signedTimestamp` is older than 5 minutes or 
 
 ## Spec and lifecycle
 
-[CAIP-380 (ChainAgnostic)](https://standards.chainagnostic.org/CAIPs/caip-380) follows the [CAIP-1](https://github.com/ChainAgnostic/CAIPs/blob/main/CAIPs/caip-1.md) lifecycle: `Draft → Review → Last Call → Final`. Review takes approval from two editors; Final also needs a second independent implementation of the cryptographic profile. [Standards and interoperability](/learn/standards) shows how the format works with other protocols, and the [whitepaper](/whitepaper#6-standards-and-interoperability) covers the architecture.
+[CAIP-380 (ChainAgnostic)](https://standards.chainagnostic.org/CAIPs/caip-380) follows the [CAIP-1](https://github.com/ChainAgnostic/CAIPs/blob/main/CAIPs/caip-1.md) lifecycle: `Draft → Review → Last Call → Final`. Review takes approval from two editors; Final also needs a second independent implementation of the cryptographic profile. Independent verification of Proofable's CAIP-380 envelopes has been demonstrated with Probity's Python verifier (`probityai/agent-evidence-verify`) and AeP Labs' own-key reproduction (`8 of 8` cases, `17 of 17` envelopes). [Standards and interoperability](/learn/standards) shows how the format works with other protocols, and the [whitepaper](/whitepaper#6-standards-and-interoperability) covers the architecture.

@@ -12,7 +12,11 @@ icon: scale-balanced
 
 ## Which to use
 
-An identity provider answers who signed in. Agents need more than that. Proofable gives each agent its own identity tied to the owner it works for, checks its permission at every call, including jobs that run on a schedule, and leaves a signed record a customer, auditor or downstream agent can verify afterwards. Proofable also handles sign-in. One account across every app, with passkeys, email codes, social accounts and wallets, and each check a person passed reused instead of repeated. If your organization already runs an identity provider such as Okta, keep it for the session and let Proofable decide what runs under it. An identity provider by itself covers only agents that act inside a signed-in person's session and never need a spend cap, an expiry, or a record of the action.
+An identity provider answers who signed in. Agents need more than a session token. Proofable gives every agent an owner-bound identity, enforces live limits before each call (including scheduled background jobs), and signs a receipt any customer, auditor, or downstream agent can verify offline.
+
+Proofable also handles sign-in across apps with passkeys, email codes, social accounts, and wallets, reusing every verified check instead of repeating it.
+
+If your organization runs Okta or Entra, keep it for user sessions and let Proofable enforce agent authority. An identity provider alone only covers actions inside a signed-in human session, with no spend cap, no expiry, and no portable proof of what ran.
 
 OAuth grants an app access to an account. Proofable records what a person or an organization proved, what an agent may do, and what actually happened, for anyone who needs to check it later without repeating the work.
 

@@ -1,17 +1,17 @@
 ---
 title: Import an agent
 sidebarTitle: Import an agent
-description: Give an agent that already runs elsewhere its own Proofable identity, without running its code.
+description: Register an existing agent under your Proofable identity and mount its permissions into any coding client without executing untrusted code.
 icon: file-import
 ---
 
-Drop a package, pick a GitHub repo, or paste a card or runtime link. Proofable inspects the source, registers identity on your profile, and asks you to reconnect apps. Secrets stay behind, and the package never runs.
+Import an existing agent from a GitHub repo, local folder, package, A2A Agent Card, or MCP URL. Proofable inspects the manifest without running the code, registers the agent under your profile, and keeps local `.env` secrets out of the import.
 
-Supported inputs include OpenClaw workspace files, Hermes config and skills, Agent Skills `SKILL.md` folders, A2A Agent Cards, MCP URLs, GitHub repositories, and zip or tar packages.
+Supported formats include OpenClaw workspaces, Hermes configs and skills, Agent Skills `SKILL.md` folders, A2A Agent Cards, MCP URLs, GitHub repositories, and zip or tar archives.
 
 ## From your terminal or coding agent
 
-Run these yourself, or ask any agent with a shell to run them:
+Run these commands yourself, or hand them to your coding agent:
 
 ```bash
 npx -y @proofable/sdk auth --oauth
@@ -19,7 +19,9 @@ npx -y @proofable/sdk import <owner/name, URL, or folder>
 npx -y @proofable/sdk mount <agentId> --apply <host>
 ```
 
-`import` accepts a GitHub `owner/name`, a path, a directory, or a URL. Signed in, it creates the agent on your profile and mounts it into this project in one step, then prints what the agent may do and when its permissions end. Add `--dry-run` to see that first, or `--no-mount` to skip the mount. Secrets in `.env` files, keys, and token stores stay out of the preview. `mount` connects the agent to your project, where `<host>` is `hermes`, `openclaw`, `opencode`, `cursor`, `claude`, or `codex`, and VS Code uses `--apply cursor`. Host files are written by this command in your project, never by the browser.
+`import` accepts a GitHub `owner/name`, local path, or URL, registers the agent on your profile, and mounts it into your project. Use `--dry-run` to inspect permissions before writing, or `--no-mount` to register without touching project files. Secrets in `.env` files, private keys, and token stores are excluded automatically.
+
+`mount` writes the host config locally in your project (never from the browser) for `hermes`, `openclaw`, `opencode`, `cursor`, `claude`, or `codex` (VS Code uses `--apply cursor`).
 
 ## From the product
 

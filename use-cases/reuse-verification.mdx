@@ -4,17 +4,11 @@ description: "Verify a person, account or agent once, then reuse the proof at th
 icon: rotate
 ---
 
-When someone already holds a proof that meets your rule, Proofable accepts it and skips the check.
+Reusable verification lets any person, organization, or AI agent prove identity, domain ownership, developer accounts, or wallet risk once and pass downstream gates for 0 credits. When a valid proof already satisfies your gate rule, Proofable confirms it immediately and skips redundant vendor checks.
 
-```text
-Existing proof
-      ↓
-Current?
-      ↓
-Valid for this rule?
-      ↓
-Passed
-```
+<Frame caption="Check existing valid proofs first, verify only missing or expired requirements, then enforce policy.">
+  <img src="/images/whitepaper/figure-1-reuse-lifecycle.svg" alt="Reuse-first verification lifecycle resolving the subject, checking current proofs, verifying missing checks, and evaluating policy before allowing execution." />
+</Frame>
 
 ## How reuse is decided
 

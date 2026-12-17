@@ -1,15 +1,15 @@
 ---
 title: "Set up Proofable in Claude, ChatGPT, Cursor, Codex or VS Code" # language-gate: allow a setup page names the clients it walks through, one tab each
 sidebarTitle: "Setup"
-description: "Add Proofable to your client, sign in, and start with your profile and the proofs you can reuse."
+description: "Connect your AI client to Proofable so your agents, current context, and permission limits move with you."
 icon: plug
 ---
 
 import ConnectHosts from '/snippets/connect-hosts.mdx';
 
-Sign in, pick your client, and try the first prompt.
+Pick your client below, sign in through OAuth, and test your live profile on the first prompt.
 
-You can also give an agent the setup skill and let it configure a supported client:
+You can also hand the setup skill directly to a coding agent:
 
 <Prompt description="Set up Proofable" actions={["copy", "cursor"]}>
   https://raw.githubusercontent.com/proofable/mcp/main/skills/proofable-setup/SKILL.md
@@ -19,7 +19,7 @@ You can also give an agent the setup skill and let it configure a supported clie
 
 <ConnectHosts />
 
-To bring an agent you already use, follow [Import an agent](/agents/import).
+To register an existing agent from GitHub or a local folder, see [Import an agent](/agents/import).
 
 ## First prompt
 

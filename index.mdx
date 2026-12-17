@@ -1,43 +1,48 @@
 ---
-title: "Get started with Proofable"
+title: "Proofable Docs: AI Agent Identity, Memory, Permissions and Proof"
 sidebarTitle: "Get Started"
-description: "Give AI agents identity, scoped access, trusted context, and verifiable actions through MCP."
-"og:title": "Identity, permissions and proof for AI agents - Proofable Docs"
-"twitter:title": "Identity, permissions and proof for AI agents - Proofable Docs"
+description: "Run AI agents with portable memory across tools, hidden vault keys, hard spend limits, and offline verification through MCP and the SDK."
+"og:title": "AI Agent Identity, Memory, Permissions and Proof - Proofable Docs"
+"twitter:title": "AI Agent Identity, Memory, Permissions and Proof - Proofable Docs"
 icon: book
 ---
 
-Every agent gets its own identity, the limits you set, and a signed record of what it did. Proofable enforces those limits before the agent acts, in Proofable jobs and in your own code with one call. People verify once and reuse the proof in every app. Free with 500 credits a month.
+Own your intelligence across every AI tool, model, and runtime. Proofable gives every agent portable memory that cuts token burn 11x, vault-isolated API keys across 1,700+ apps, pre-action spend and permission limits, and post-quantum offline receipts any customer or auditor can verify without calling Proofable.
+
+Start free with 500 credits a month, zero credit cost to check saved proofs, and no vendor lock-in.
 
 ```bash
 npx -y @proofable/sdk setup
 ```
 
-Adds Proofable to the AI tools on your machine. Your client opens the sign-in the first time you use it.
+Connects your supported MCP clients automatically. Your client opens sign-in on the first prompt.
 
 <CardGroup cols={2}>
-  <Card title="Give your agents limits" icon="robot" iconType="solid" href="/mcp/setup">
-    Its own identity, allowed actions, spend caps and approvals, loaded into any MCP client.
+  <Card title="Control agent actions" icon="robot" iconType="solid" href="/mcp/setup">
+    Owner-bound agent identity, spend caps, human approval holds, and mid-flight revocation across every MCP client.
   </Card>
-  <Card title="Add sign-in to your app" icon="right-to-bracket" iconType="solid" href="/verification/hosted">
-    Passkey, OAuth and wallet sign-in from one hosted page. No sign-in screens to build.
+  <Card title="Zero-exposure vault across 1,700+ apps" icon="plug" iconType="solid" href="/connections">
+    Connect Stripe, GitHub, Gmail, Slack, and custom MCP servers once while keeping raw keys hidden from every model.
   </Card>
-  <Card title="Verify once, reuse anywhere" icon="rotate" iconType="solid" href="/use-cases/reuse-verification">
-    Proof of human, domain, accounts and wallet risk, kept as a proof the next app reads.
+  <Card title="Reuse verification at zero repeat cost" icon="rotate" iconType="solid" href="/use-cases/reuse-verification">
+    Verify personhood, domains, org accounts, and wallet risk once, then validate the signed CAIP-380 proof offline anywhere.
   </Card>
-  <Card title="Sell access or charge per call" icon="coins" iconType="solid" href="/gates/sell-access">
-    Put a proof, a price or both in front of a page, API or agent. Sellers keep 90%.
+  <Card title="Monetize access, APIs, and agents" icon="coins" iconType="solid" href="/gates/sell-access">
+    Gate pages, files, APIs, or agent runs by proof, card checkout, or bounded x402 payments. Sellers keep 90%.
   </Card>
 </CardGroup>
 
 ## See it work
 
-<CardGroup cols={2}>
+<CardGroup cols={3}>
   <Card title="Run one chain end to end" icon="route" iconType="solid" href="/run-the-chain">
-    Person, agent, permission, decision and receipt, each checked offline.
+    Person, agent, permission, decision, and receipt verified offline.
   </Card>
   <Card title="Benchmarks" icon="chart-simple" iconType="solid" href="/benchmark">
-    62% fewer prompt injections land. 77/77 on memory, 48/48 on governance.
+    62% fewer landed injections, 77/77 memory, 48/48 governance, 3.3x cheaper handoffs.
+  </Card>
+  <Card title="Enterprise and audit packet" icon="building" iconType="solid" href="/enterprise">
+    SOC 2, ISO 27001, NIST 800-53, EU AI Act, DORA, and FIPS 204 ML-DSA-65 checks.
   </Card>
 </CardGroup>
 

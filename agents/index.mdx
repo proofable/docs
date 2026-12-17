@@ -1,11 +1,11 @@
 ---
-title: "Agents"
+title: "AI Agent Identity, Permissions and Portable Control"
 sidebarTitle: "Agents"
-description: "Give each agent its own identity and limits. The controls stay with the agent across models, tools, runtimes, and MCP."
+description: "Bind each agent to a named owner with pre-call spend limits, vault-isolated apps, and offline receipts that travel across models and MCP clients."
 icon: robot
 ---
 
-Each agent gets its own identity, the limits you set, and a signed record of what it did. Before a sensitive tool call, its current permission decides whether the call runs, waits for approval or stops.
+Proofable gives every AI agent an owner-signed identity, explicit tool and spend limits, and an offline-verifiable receipt for every run. Before any sensitive tool executes, live delegation rules decide whether the call proceeds, pauses for human approval, or stops.
 
 ## What an agent gets
 
@@ -37,7 +37,7 @@ The agent lives on your signed-in profile by default. Ask for a dedicated spend 
 - **Your servers.** Point the runtime at the same endpoint with an [access key](/deployment/access-keys), or deploy to a [private cloud](/deployment/private-cloud).
 - **Other apps and marketplaces.** Each agent has a public card that others can check before they trust it. [Discover agents](/agents/named-agent-card)
 
-Keep your model, runtime and enterprise sign-in such as Okta. The agent's identity, approved tools, current permissions and proofs load into any MCP client with one command.
+Your agents, current memory, approved tools, and signed permissions travel across every MCP client and server without rebuilding when you switch models or runtimes, and run cleanly beside enterprise SSO such as Okta or Microsoft Entra.
 
 ## Where permissions are enforced
 

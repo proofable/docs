@@ -5,7 +5,11 @@ description: "Runtime enforcement for AI agents. Allowed and denied actions, spe
 icon: shield-halved
 ---
 
-Give each agent an owner and explicit limits. Before a sensitive tool call, the agent's current permission decides whether the call runs, waits for approval, or stops.
+Proofable enforces runtime boundaries before an AI agent tool call executes. Every agent carries an owner-signed delegation specifying allowed actions, blocked actions, spend ceilings, expiry, and human approval triggers, evaluated outside the model before anything runs.
+
+<Frame caption="Owner-signed permissions are evaluated before any protected tool call executes.">
+  <img src="/images/whitepaper/figure-3-agent-authority.svg" alt="Agent identity and authority model showing agent identity, controller-signed delegation limits, and the pre-call runtime gate." />
+</Frame>
 
 ```text
 Agent          draft-agent

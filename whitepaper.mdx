@@ -1,11 +1,11 @@
 ---
-title: "The Proof Layer"
-description: "Portable proof of identity, ownership, and control for people and AI."
+title: "The Portable Proof Layer"
+description: "Portable proof of identity, current context, pre-action control, and post-quantum offline receipts for people, teams, and AI agents."
 icon: book-open
 sidebarTitle: Whitepaper
 ---
 
-**Whitepaper - October 2026**
+**Whitepaper v1.1 - December 2026**
 
 **Author:** Christopher Leal, Founder & Protocol Architect, Proofable  
 **Published by:** Proofable  
@@ -16,7 +16,7 @@ sidebarTitle: Whitepaper
 
 Trust decisions still reset at application boundaries. People repeatedly prove control of accounts, domains, wallets, credentials, and assets. AI agents increasingly act across multiple tools and systems using credentials that reveal little about who authorized them, what they may do, or whether that authority is still current.
 
-Proofable is the proof layer for apps and AI agents. It turns completed identity, ownership, risk, eligibility, and authority checks into **portable proofs** that other systems can evaluate under their own policy.
+Proofable is the portable proof layer for apps and AI agents. It turns completed identity, ownership, risk, eligibility, and authority checks into **portable proofs** that other systems can evaluate under their own policy.
 
 Before a protected action, a Proofable gate evaluates the relevant proofs, their current lifecycle state, and the authority attached to the request. If required proof is missing, stale, expired, revoked, or outside its permitted scope, the action is denied or routed through the required verification or approval flow.
 
@@ -195,20 +195,40 @@ For CAIP-380 requests, `qHash` is a deterministic SHAKE-256 hash of the canonica
   <img src="/images/whitepaper/figure-5-envelope-and-receipt.svg" alt="CAIP-380 request envelope and Proofable proof: the signed envelope proves request integrity, the Proofable proof records the verifier outcome and lifecycle state, qHash correlates them but does not prove the result by itself." />
 </Frame>
 
-CAIP-380 uses CAIP-2 and CAIP-10 for chain and account identifiers [1–4]. Signing follows the chain's native scheme. The envelope accepts any CAIP-2 namespace. Detailed canonicalization and validation rules remain in the CAIP and implementation documentation.
+CAIP-380 uses CAIP-2 and CAIP-10 for chain and account identifiers [1, 2, 3, 4]. Signing follows the chain or key profile's native scheme, and the envelope accepts any CAIP-2 namespace. Because signatures remain outside the canonical JSON subset hashed by SHAKE-256, classical signatures (EIP-191, EIP-1271, EIP-6492, Ed25519) and post-quantum NIST FIPS 204 ML-DSA-65 signatures (RFC 9964 AKP key type, COSE algorithm -49, live in `@proofable/sdk/pqc` v0.1.15) compute the exact same `qHash` byte for byte [14, 15]. Organizations can add hybrid signatures or rotate to post-quantum keys without reissuing historical records or breaking hash-linked delegation chains.
+
+### Reference architecture and ISO/IEC/IEEE 42010 alignment
+
+In multi-party agent reference architectures organized by ISO/IEC/IEEE 42010 viewpoints, operational rules specify who may delegate, how relying parties check cross-organization evidence, how status age and mid-flight revocation are bounded, and how third-party auditors verify high-risk action records without trusting either organization's internal logs. Portable Proof supplies the concrete **information view** artifact across that boundary: before dispatch it carries signed identity and delegation evidence into a relying party's decision, and at and after dispatch it binds the delegation chain hash (`delegationQHash`), agent identity hash (`agentIdentityQHash`), request digest (`argsDigest`), status read timestamp and maximum age (`statusReadAtMs`, `maxStatusAgeMs`), and terminal outcome receipt (`authorityDecisionQHash`) into offline-verifiable records.
 
 | Protocol | Role beside Proofable |
 | --- | --- |
 | CAIP-2 and CAIP-10 | Chain and account identifiers for cross-chain bindings [2]. |
-| CAIP-380 | Signed request envelope for applicable wallet verification [1]. |
-| MCP | Tool and context interface where Proofable policy can be evaluated before sensitive actions [5]. |
-| A2A | Agent discovery and interaction surface where Proofable identity and proof context can accompany an agent [6]. |
-| ERC-8004 | Agent identity, reputation, and validation registry model that can coexist with Proofable proof and authority records [7]. |
-| x402 | HTTP-native payment challenge and settlement layer. Proofable authority remains separate and can be evaluated before settlement [8]. |
+| CAIP-380 | Signed envelope with deterministic SHAKE-256 `qHash` for wallet verification requests and Proofable-signed decisions and receipts [1]. |
+| FIPS 204 ML-DSA-65 and RFC 9964 | Post-quantum digital signature profile (`@proofable/sdk/pqc`, COSE -49) preserving `qHash` across signature rotation [14, 15]. |
+| MCP | Tool and context interface where Proofable policy is evaluated before sensitive actions [5]. |
+| A2A | Agent discovery and interaction surface where Proofable identity and proof context accompany an agent [6]. |
+| ERC-8004 | Agent identity, reputation, and validation registry model coexisting with Proofable proof and authority records [7]. |
+| x402 | HTTP-native payment challenge and settlement layer where Proofable authority is evaluated before settlement [8]. |
 
-These protocols solve different problems. An authenticated connection, discovery record, or payment rail does not establish current authority by itself. The relying party still evaluates accepted proofs and local policy before allowing the protected action. See [Standards & interoperability](/learn/standards) for current implementation details and references.
+These protocols solve different problems. An authenticated connection, discovery record, or payment rail does not establish current authority by itself. The relying party still evaluates accepted proofs and local policy before allowing the protected action. See [Standards and interoperability](/learn/standards) for current implementation details and references.
 
-## 7. Applications and implementation
+## 7. Empirical evidence and independent reproductions
+
+Every core property in this paper is backed by runnable open benchmarks, public evidence packets, and independent third-party checks on the live service. Full raw artifacts and verification scripts live on [Benchmarks](/benchmark), [Run the chain](/run-the-chain), and [Enterprise auditor evidence](/enterprise#auditor-evidence).
+
+| Evaluation | Measured result | Verification and scope |
+| --- | --- | --- |
+| Prompt-injection resistance (ETH Zurich AgentDojo) | Landed attacks fell from 16.4% to 6.2% (62% reduction) with 87.0% task completion; 0 of 6 data-theft exfiltration attempts succeeded vs 6 of 6 on broad keys | 949 attacked task pairs on Gemma 4 31B, 6,934 signed engine decisions published in `public/evidence/agentdojo` |
+| Current-fact agent memory (PrecisionMemBench) | 77 of 77 cases passed (0.98 precision, 1.00 recall) vs 9 of 77 for Mem0 1.0.5 on the same harness (and 9 of 77 for Zep and Cognee in the published author table); typed active-state lookup cut token burn 11.1x (43,169 vs 479,623 tokens) and ran 2.7x faster | Scored without a model in the loop on the Agent Memory Benchmark harness (`public/evidence/precisionmembench`) |
+| Agent governance coverage (AgentGovBench) | 48 of 48 governance scenarios held vs 46 for ACP and 13 for standalone coding tools | Pinned policy module matched by hash against the maintainers' current suite (`479c5f0`) |
+| Authority at dispatch and mid-flight revocation (AAIF Identity & Trust) | 8 of 8 permission cases and 15 signed CAIP-380 envelopes verified offline; mid-flight revocation halted a live job in 18.7s and refused the next dispatch; 150 of 150 tampered copies rejected | Verified offline by Probity's independent Python verifier (`probityai/agent-evidence-verify`) and independently reproduced under external keys by AeP Labs (8 of 8 cases, 17 of 17 envelopes) |
+| Multi-agent handoffs and receipt reuse | Checking a signed receipt offline took 4.1 ms median and 0 tokens vs 21.9 s and 15,743 tokens redoing upstream work; cost per verified outcome dropped 3.3x ($0.024 vs $0.078 in a three-task sample) | 90 hosted jobs measured (`public/evidence/check-vs-redo`); 29x smaller 10-hop handoff payloads |
+| Post-quantum offline auditor packet | 14 of 14 offline checks passed across classical Ed25519 and hybrid FIPS 204 ML-DSA-65 envelopes computing the exact same SHAKE-256 `qHash`, while tampered copies failed every layer | Mapped to SOC 2, ISO 27001, NIST 800-53, EU AI Act Article 12, and DORA (`public/evidence/enterprise-audit`) |
+
+In independent live competition, a Proofable-governed agent team also placed first of 20 teams in the NVIDIA Live Agent Gauntlet (98.00 vs 97.15).
+
+## 8. Applications and implementation
 
 Every agent gets an identity of its own, the context it needs, clear limits on what it can do, and proof of what happened. Those controls stay with the agent across models, tools, runtimes, and MCP.
 
@@ -262,6 +282,11 @@ The model, runtime, application, or chain can change. The trust record can persi
 - Documentation repository: [proofable/docs](https://github.com/proofable/docs)
 - Trust Center: [proofable.me/trust-center](https://proofable.me/trust-center)
 
+## Version history
+
+- **v1.1 (December 2026)** adds NIST FIPS 204 ML-DSA-65 and RFC 9964 post-quantum signature agility, ISO/IEC/IEEE 42010 reference architecture alignment, and Section 7 empirical evidence and independent reproductions.
+- **v1.0 (October 2026)** introduced the trust model, portable proofs, agent identity and authority, and classical CAIP-380 signing profiles. The frozen October 2026 publication proof remains anchored at [proofable.me/proof/0xe4023dbe...](https://proofable.me/proof/0xe4023dbe1cf07ea02b68b0461d529d7f8602afc37952fc4b106358a0624122b4).
+
 ## References
 
 ### Specifications and standards
@@ -282,3 +307,5 @@ The model, runtime, application, or chain can change. The trust record can persi
 - **[11]** Ward, R.; Beyer, B. BeyondCorp: A New Approach to Enterprise Security. *;login:*, 39(6), 2014.
 - **[12]** NIST. FIPS PUB 202: SHA-3 Standard.
 - **[13]** Rescorla, E.; Korver, B. RFC 3552: Guidelines for Writing RFC Text on Security Considerations.
+- **[14]** NIST. FIPS PUB 204: Module-Lattice-Based Digital Signature Standard (ML-DSA).
+- **[15]** IETF. RFC 9964: Use of ML-DSA in JOSE and COSE (AKP key type and algorithm registrations).

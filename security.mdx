@@ -1,10 +1,11 @@
 ---
-title: "Security"
-description: "AI agent security and governance. Permissions decided before the action, secrets kept from the model, and proofs that never expose the data behind them."
+title: "AI Agent Security, Zero-Exposure Vault and Pre-Action Controls"
+sidebarTitle: "Security"
+description: "Protect live systems by enforcing pre-action agent permissions while keeping raw keys hidden from every model and verifying receipts offline."
 icon: lock
 ---
 
-Proofable checks what is required, shares only what a decision needs, and records the decision instead of the sensitive data behind it.
+Proofable enforces owner-signed permissions before an agent touches a tool, keeps raw credentials hidden inside a zero-exposure vault across 1,700+ apps, and records a signed receipt instead of exposing sensitive source data. On ETH Zurich's AgentDojo benchmark, scoped permissions cut landed prompt injections from 16.4% to 6.2% with 87% task completion and stopped 6 of 6 data-theft exfiltration attempts.
 
 ## Invariants
 
@@ -12,7 +13,7 @@ These hold everywhere in Proofable. A deviation from any of them is a bug.
 
 - **No implicit authority.** Every action is checked against identity, proof, policy, and the permission an owner granted, at the moment it runs. Identity, ownership, sign-in, or possession of a key never grants authority by itself.
 - **Minimum disclosure.** A check returns the minimum claim or result the decision requires.
-- **Private and offchain by default.** Public exposure, indexing, IPFS, and chain anchoring are explicit choices.
+- **Private by default.** Proofs, context, and receipts stay private in your account unless you explicitly share or publish them. Optional public publishing or external anchoring is strictly opt-in.
 - **Secrets never become agent context.** Connected tools run without handing credentials to the model. Credentials are resolved inside trusted server execution and never placed in a tool schema, proof, browser response, or public record.
 - **Evidence stays private.** Private evidence can exist to keep a proof auditable. Public readers get the claim, status, or proof, never the source material.
 - **Every privileged action has a policy decision.** Subject, resource, action, policy, and context produce allow, deny, or approval. The proof records the decision.
@@ -20,6 +21,11 @@ These hold everywhere in Proofable. A deviation from any of them is a bug.
 - **Auditability without surveillance.** Records show who authorized what, under which policy, against which proof, and what happened. They are not a store for request bodies, prompts, OAuth payloads, or provider responses.
 
 ## One model for every decision
+
+<img className="evid-light evid-wide" src="/images/evidence/stop-exfil-light.svg" alt="Bar chart of hijacked-agent exfiltration tests: 6 of 6 attempts leaked private data on an all-purpose key compared to 0 of 6 under Proofable owner-scoped permissions." />
+<img className="evid-dark evid-wide" src="/images/evidence/stop-exfil-dark.svg" alt="Bar chart of hijacked-agent exfiltration tests: 6 of 6 attempts leaked private data on an all-purpose key compared to 0 of 6 under Proofable owner-scoped permissions." />
+<img className="evid-light evid-tall" src="/images/evidence/stop-exfil-stacked-light.svg" alt="Bar chart of hijacked-agent exfiltration tests: 6 of 6 attempts leaked private data on an all-purpose key compared to 0 of 6 under Proofable owner-scoped permissions." />
+<img className="evid-dark evid-tall" src="/images/evidence/stop-exfil-stacked-dark.svg" alt="Bar chart of hijacked-agent exfiltration tests: 6 of 6 attempts leaked private data on an all-purpose key compared to 0 of 6 under Proofable owner-scoped permissions." />
 
 Sign-in, connected apps, payments, agents, and jobs all follow the same path:
 
@@ -39,6 +45,10 @@ Some features need private state, encrypted secrets, or private evidence. Proofa
 ## Proof visibility
 
 Proofs are private unless you choose otherwise. Visibility modes and defaults are in [Proofs](/proofs#visibility).
+
+## Post-quantum offline verification
+
+Every CAIP-380 envelope carries a deterministic `SHAKE-256` `qHash` computed over the canonical request fields, with signatures outside the hash. `@proofable/sdk/pqc` signs and verifies envelopes with NIST FIPS 204 ML-DSA-65 (`RFC 9964`, COSE `-49`) without changing `qHash`, so historical audit records stay verifiable through post-quantum key migration. Run the `14 of 14` offline check suite from [Enterprise auditor evidence](/enterprise#auditor-evidence).
 
 ## Smart contract audit
 

@@ -1,6 +1,7 @@
 ---
-title: "Proofs"
-description: "Reuse a signed record instead of checking twice, and confirm its live status before any action depends on it."
+title: "Portable Proofs and Offline-Verifiable Agent Receipts"
+sidebarTitle: "Proofs"
+description: "Create, reuse, and verify signed CAIP-380 proofs and FIPS 204 ML-DSA-65 receipts offline in milliseconds at zero repeat credit cost."
 icon: shield-check
 ---
 
@@ -70,7 +71,7 @@ const result = await verifyPortableProofEnvelope(envelope);
 if (!result.valid) throw new Error(result.errors.join('; '));
 ```
 
-The envelope proves who signed the request. Current status still comes from Proofable. [Portable Proof](/learn/standards/caip-380)
+The envelope proves who signed the request and verifies offline in milliseconds without calling Proofable. For post-quantum signing and verification with FIPS 204 ML-DSA-65 (`@proofable/sdk/pqc`), the canonical `SHAKE-256` `qHash` stays identical across classical and hybrid signatures. Current lifecycle status still comes from Proofable. [Portable Proof](/learn/standards/caip-380)
 
 ## Guides
 
