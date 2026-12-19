@@ -103,7 +103,7 @@ Our row is the policy module the live service runs, pinned by hash, on the maint
 
 ### Agents only do what you allowed
 
-**8 of 8 permission tests pass on the live service.** [All 15 signed envelopes](https://github.com/proofable/docs/tree/main/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c1). Every action outside the agent's permission is stopped before it runs, and every action it is allowed to take runs. Each row opens its signed record.
+**8 of 8 permission tests pass on the live service.** [All 15 signed envelopes](https://github.com/proofable/docs/tree/main/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2). Every action outside the agent's permission is stopped before it runs, and every action it is allowed to take runs. Each row opens its signed record.
 
 | Test | What happened |
 |---|---|
@@ -236,13 +236,13 @@ Pin both refs to the same commit so a rerun measures the same kit. The action wr
 
     ```sh
     # from the clone in "Run it yourself"
-    cd docs/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c1
+    cd docs/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2
     sha256sum -c SHA256SUMS
     npm install @proofable/sdk@0.1.15
     node verify-portable-proofs.mjs
     ```
 
-    Then, from `../reproduce/`, run `npm install` once, and `node aad.mjs verify ../2026-11-23-suite-c1` recomputes every checksum, the trace digest and all 15 envelopes offline, counts the trace rows and computes the coverage from them, and `node aad.mjs report ../2026-11-23-suite-c1` prints the typed cost and the grading scope. On 12 December 2026, AeP Labs ran `reproduce/aad.mjs` against live revision `cfc9b98e719957cee9bef173a3c25b8241b38c63` under its own account and keys (`aad-20261212163653`): all eight cases reproduced and 17 of 17 envelopes verified offline, verifying the authority decisions in each case and the signed records that carry them without measuring downstream effects or revocation latency.
+    Then, from `../reproduce/`, run `npm install` once, and `node aad.mjs verify ../2026-11-23-suite-c2` recomputes every checksum, the trace digest and all 15 envelopes offline, counts the trace rows and computes the coverage from them, and `node aad.mjs report ../2026-11-23-suite-c2` prints the typed cost and the grading scope. On 12 December 2026, AeP Labs ran `reproduce/aad.mjs` against live revision `cfc9b98e719957cee9bef173a3c25b8241b38c63` under its own account and keys (`aad-20261212163653`): all eight cases reproduced and 17 of 17 envelopes verified offline, verifying the authority decisions in each case and the signed records that carry them without measuring downstream effects or revocation latency.
   </Accordion>
 
   <Accordion title="How each result was measured">
