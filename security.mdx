@@ -48,7 +48,7 @@ Proofs are private unless you choose otherwise. Visibility modes and defaults ar
 
 ## Post-quantum offline verification
 
-Every CAIP-380 envelope carries a deterministic `SHAKE-256` `qHash` computed over the canonical request fields, with signatures outside the hash. `@proofable/sdk/pqc` signs and verifies envelopes with NIST FIPS 204 ML-DSA-65 (`RFC 9964`, COSE `-49`) without changing `qHash`, so historical audit records stay verifiable through post-quantum key migration. Run the `14 of 14` offline check suite from [Enterprise auditor evidence](/enterprise#auditor-evidence).
+Every CAIP-380 envelope carries a deterministic `SHAKE-256` `qHash` computed over the canonical request fields, with signatures outside the hash. `@proofable/sdk/pqc` signs and verifies envelopes with NIST FIPS 204 ML-DSA-65 (`RFC 9964`, COSE `-49`) without changing `qHash`, so historical audit records stay verifiable through post-quantum key migration. Run the offline check suite from [Enterprise auditor evidence](/enterprise#auditor-evidence).
 
 ## Smart contract audit
 

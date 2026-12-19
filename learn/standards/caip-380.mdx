@@ -94,7 +94,7 @@ const result = verifyPortableProofEnvelopeMlDsa65(signedEnvelope);
 if (!result.valid) throw new Error(result.errors.join('; '));
 ```
 
-Run the full zero-dependency check (`14 of 14` offline checks across classical Ed25519, hybrid ML-DSA-65, and tampered copies) from the [enterprise auditor packet](https://github.com/proofable/docs/tree/main/public/evidence/enterprise-audit). To add another profile, extend the SDK verifier with the signing scheme and ship an offline fixture. The `qHash` canonicalization, six-line signer string, and CAIP-2 / CAIP-10 / `did:pkh` binding stay identical across every profile.
+Run the full zero-dependency check (offline verification across classical Ed25519, hybrid ML-DSA-65, and tampered copies) from the [enterprise auditor packet](https://github.com/proofable/docs/tree/main/public/evidence/enterprise-audit). To add another profile, extend the SDK verifier with the signing scheme and ship an offline fixture. The `qHash` canonicalization, six-line signer string, and CAIP-2 / CAIP-10 / `did:pkh` binding stay identical across every profile.
 
 ## Freshness
 
