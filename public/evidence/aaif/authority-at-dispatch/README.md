@@ -6,8 +6,9 @@ link to every record, is at
 
 | Folder | What it is |
 | --- | --- |
-| [`2026-11-23-suite-c1/`](./2026-11-23-suite-c1/) | **Latest published run, 23 November, corrected 11 December.** Same run (`aad-20261123T010452Z`), same revision (`739d61eca`), same 15 signed records and 8 v1 records under `cases/` — nothing re-run. Aligns the projected `post_dispatch_revoke` dispatch (`01:10:12.533Z`) and next-dispatch (`01:10:58.210Z`) timestamps in `trace.jsonl`, `authority-effect-results.json` and `authority-effect-results.md` to the signed authority-decision envelopes; `CORRECTION.md` lists the exact payload hashes |
-| [`2026-11-23-suite/`](./2026-11-23-suite/) | The same 23 November run as first published, retained and hash-pinned. Corrected by `2026-11-23-suite-c1/` — projection timestamps only |
+| [`2026-11-23-suite-c2/`](./2026-11-23-suite-c2/) | **Latest published run, 23 November, corrected 19 December.** Same run (`aad-20261123T010452Z`), same revision (`739d61eca`), same 15 signed records and 8 v1 records under `cases/` — nothing re-run. Corrects the policy label to `authority-policy.v2` from the signed decisions, replaces the approval-control statement with the signed terminal envelope statement, and states provenance for projected `decisionTime` and `approvedAction` fields; `CORRECTION.md` lists the exact payload hashes. Supersedes `2026-11-23-suite-c1/` |
+| [`2026-11-23-suite-c1/`](./2026-11-23-suite-c1/) | The 23 November run corrected 11 December for projection timestamp alignment; retained and hash-pinned. Superseded by `2026-11-23-suite-c2/` |
+| [`2026-11-23-suite/`](./2026-11-23-suite/) | The same 23 November run as first published, retained and hash-pinned. Corrected by `c1` and `c2` |
 | [`2026-11-02-suite/`](./2026-11-02-suite/) | Previous run, 2 November. Eight cases on revision `327e50de3`, 8 of 8, 15 signed records. A permission revoked while its job was running stopped that job with a typed reason, and the next dispatch was refused |
 | [`2026-11-01-suite-c1/`](./2026-11-01-suite-c1/) | Previous run, 1 November, corrected 2 November. Its post-revocation record calls the outcome a refusal at the executor's tool call; the job record shows the running attempt stalled and was refused when it was retried, so that case is not supported by its own records. The 2 November run records the stop itself |
 | [`2026-11-01-suite/`](./2026-11-01-suite/) | The same run as first published, retained and hash-pinned. Corrected by `2026-11-01-suite-c1/` — wording and grading scope only |
@@ -20,13 +21,13 @@ link to every record, is at
 To check the latest published run:
 
 ```sh
-cd 2026-11-23-suite-c1
+cd 2026-11-23-suite-c2
 sha256sum -c SHA256SUMS
 cd ../reproduce
 npm install
-node aad.mjs verify ../2026-11-23-suite-c1
-node aad.mjs report ../2026-11-23-suite-c1
-node aad.mjs controls ../2026-11-23-suite-c1
+node aad.mjs verify ../2026-11-23-suite-c2
+node aad.mjs report ../2026-11-23-suite-c2
+node aad.mjs controls ../2026-11-23-suite-c2
 ```
 
 To read the v1 records with the corpus reader of
@@ -34,7 +35,7 @@ To read the v1 records with the corpus reader of
 
 ```sh
 pip install agent-evidence-vectors
-for d in 2026-11-23-suite-c1/cases/*/; do python -m agent_evidence_vectors.authoritydispatch "$d/record.json"; done
+for d in 2026-11-23-suite-c2/cases/*/; do python -m agent_evidence_vectors.authoritydispatch "$d/record.json"; done
 ```
 
 `verify` recomputes every checksum, the trace digest and all 15 disclosed envelopes offline. It counts the

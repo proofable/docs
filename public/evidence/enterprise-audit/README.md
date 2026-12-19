@@ -52,7 +52,7 @@ Each row names the requirement, the artifact our product produces for it, and th
 | SOC 2 | CC6.1 | Logical access is granted to an identified agent with an owner and a scope | A delegation record naming the agent, its controller, allowed actions, and expiry | Recompute the `qHash` and verify the signature in `sample/` |
 | SOC 2 | CC6.3 | Access changes, including removal, are authorized and recorded | An authority decision per attempted action, with the permission it was decided under | `public/evidence/aaif/authority-at-dispatch/reproduce` runs the eight cases under your own account |
 | SOC 2 | CC7.1, CC7.2 | Activity is logged and tampering is detectable | Signed records whose identifier is a SHAKE-256 digest over canonical JSON | The tampered sample fails on `qHash` and on both signatures |
-| SOC 2 | CC7.3, CC7.4 | Incidents are evaluated and contained | A revoked permission stops a running job and refuses the next dispatch | Authority at Dispatch suite 2026-11-23-suite-c1, case `post_dispatch_revoke` |
+| SOC 2 | CC7.3, CC7.4 | Incidents are evaluated and contained | A revoked permission stops a running job and refuses the next dispatch | Authority at Dispatch suite 2026-11-23-suite-c2, case `post_dispatch_revoke` |
 | ISO 27001 | A.5.15, A.5.16 | Access control rules and identity lifecycle for non-human identities | Per agent: one owner, scoped actions, spend cap, expiry, revoke | The delegation record and the live permission surface on the profile |
 | ISO 27001 | A.5.17 | Authentication information is protected | Credentials never enter agent context; calls run through a vault broker | Review the BYOK vault behaviour in the docs, then re-run the packet |
 | ISO 27001 | A.8.2, A.8.3 | Privileged rights are restricted and information access is limited | Pre-action checks refuse an out-of-scope action before it executes | The eight authority cases, including the refusal path |
@@ -113,7 +113,7 @@ Retention period and storage location are set in your agreement. The property th
 
 | Claim | Source |
 | --- | --- |
-| Eight authority cases, 15 signed envelopes, 8 tamper controls, 18.7 second halt | `public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c1` |
+| Eight authority cases, 15 signed envelopes, 8 tamper controls, 18.7 second halt | `public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2` |
 | Independent reproduction under another account and keys on 12 December 2026, 8 of 8 decisions and 17 of 17 envelopes, no revocation latency measured | `public/evidence/aaif/authority-at-dispatch/README.md` and the AeP Labs reproduction note |
 | Prompt injection landing falling from 16.4% to 6.2% over 949 attacked tasks, 87% task completion | [benchmarks: security](https://proofable.me/benchmarks/security) |
 | 48 of 48 governance scenarios | [benchmarks: governance](https://proofable.me/benchmarks/governance) |
