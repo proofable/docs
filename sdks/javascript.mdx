@@ -38,7 +38,7 @@ window.location.assign(
 );
 ```
 
-`getHostedCheckoutUrl` takes one recipe per URL: `intent: 'login'`, a published `gateId`, or direct `verifiers` / `preset`. [Gates in the SDK](./gates) lists the shared options.
+`getHostedCheckoutUrl` takes one recipe per URL: a published `gateId`, or direct `verifiers` / `preset`. For signing users into your app, use `ProofableSignIn` (OAuth 2.0 + PKCE, server-side) instead of hosted redirect query parameters; see [SDK authentication](./authentication) and [Gates in the SDK](./gates).
 
 For agents, `getHostedAgentCreateUrl` runs agent identity and owner approval in the right order. [Agents in the SDK](./agents).
 

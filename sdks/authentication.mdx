@@ -1,7 +1,7 @@
 ---
 title: SDK authentication
 sidebarTitle: Authentication
-description: Sign people in on Proofable. Authenticate your server with a key or gate check.
+description: "Sign app users in server-side with ProofableSignIn (OAuth 2.0, PKCE, localhost loopback) and client.me(), or gate access with VerifyGate."
 icon: key
 ---
 
@@ -9,12 +9,42 @@ Visitors sign in and complete checks on `proofable.me/verify` through `VerifyGat
 
 | Where | What | Wallets or keys in your app |
 |-------|------|------------------------------|
+| App sign-in (default) | `ProofableSignIn` (OAuth 2.0 + PKCE, server-side) + `client.me()` | No |
 | Browser: access gate | `VerifyGate` + `gateId` | No |
-| Browser: sign-in | `getHostedCheckoutUrl` + `intent: 'login'` | No |
-| Server | `ProofableClient` + `gateCheck` with the same `gateId` | No |
+| Server: check saved proofs | `ProofableClient` + `gateCheck` with the same `gateId` | No |
 | Automation as your profile | `ProofableClient` + server key (`npk_*`) | No |
 | Advanced server | `verifyFromApp` after per-user approval | No |
 | Browser (exception) | `client.verify({ wallet })` | Yes. [Signing format](../verification/signing-format) |
+
+## App sign-in (`ProofableSignIn`, server-side)
+
+Use `ProofableSignIn` for signing users into your app. Exchange the authorization code on your server, read the authenticated user with `client.me()`, and verify proofs against that identity. Never rely on unsigned hosted-redirect query parameters to establish a login session.
+
+```javascript
+import { ProofableClient, ProofableSignIn } from '@proofable/sdk';
+
+const signIn = new ProofableSignIn({
+  redirectUri: 'https://app.example.com/auth/callback',
+  clientId: process.env.PROOFABLE_CLIENT_ID,
+});
+
+// 1. Start sign-in and store state + verifier in a signed httpOnly cookie
+const started = await signIn.start();
+// Redirect user to started.url
+
+// 2. Exchange code on your server callback route
+const tokens = await signIn.finish({
+  code,
+  verifier,
+  state,
+  expectedState,
+  iss,
+});
+const person = new ProofableClient({ apiKey: tokens.accessToken });
+const who = await person.me();
+```
+
+Local development supports loopback callbacks such as `http://localhost:3000/auth/callback` (RFC 8252). Token exchange and `agentChat()` run on your server.
 
 ## VerifyGate (browser)
 
@@ -26,7 +56,7 @@ import { VerifyGate } from '@proofable/sdk/widgets';
 </VerifyGate>;
 ```
 
-## Hosted sign-in (browser)
+## Hosted gate checkout (browser)
 
 ```javascript
 import { getHostedCheckoutUrl } from '@proofable/sdk';
@@ -37,16 +67,7 @@ const url = getHostedCheckoutUrl({
 });
 ```
 
-**Sign-in only:**
-
-```javascript
-const loginUrl = getHostedCheckoutUrl({
-  intent: 'login',
-  returnUrl: 'https://app.example.com/auth/callback',
-});
-```
-
-The callback and popup contract is in [Hosted sign-in](../verification/hosted).
+After checkout, verify the returned `qHash` or subject server-side with `gateCheck` or `proofs/check`. The callback and popup contract is in [Hosted verification](../verification/hosted).
 
 ## Server reuse
 

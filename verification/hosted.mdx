@@ -1,7 +1,7 @@
 ---
-title: Hosted sign-in and verification
-sidebarTitle: Sign-in and verification
-description: Use Proofable for passkey, OAuth, and listing checkout without building sign-in UI in your app.
+title: Hosted verification and checkout
+sidebarTitle: Hosted verification
+description: "Run hosted verification checks and gate checkout with no wallet UI. For third-party app sign-in, use ProofableSignIn with OAuth 2.0 and PKCE."
 icon: key
 ---
 
@@ -11,9 +11,11 @@ Send users to `https://proofable.me/verify` for sign-in, proof of human, social 
 
 | Query | The user completes | You get |
 |---|---|---|
-| `intent=login` | Passkey sign-in, with an optional wallet attach | A Proofable session |
 | `gateId` | Listing checkout. Wallet steps appear only when the published gate requires them. | A proof |
 | `verifiers` or `preset` | The named checks. See [Presets](/verification/presets). | A proof |
+| `intent=login` | Sign-in to `proofable.me` itself (Proofable session only, not third-party app auth) | A `proofable.me` session |
+
+> **Building sign-in for your own app?** Use `ProofableSignIn` (OAuth 2.0 + PKCE) from `@proofable/sdk` and verify identity server-side via `client.me()`. Do not use `intent=login` redirect query parameters to log users into a third-party app. See [SDK authentication](/sdks/authentication).
 
 Social and work-account checks run their OAuth step inside the verifier: [ownership-social](/verification/ownership-social), [ownership-org-oauth](/verification/ownership-org-oauth).
 
@@ -43,20 +45,9 @@ window.location.href = getHostedCheckoutUrl({
 });
 ```
 
-After the redirect, read the proof ID from the `qHash` field in your callback URL.
+After the redirect, read the proof ID from the `qHash` field in your callback URL and verify it server-side with `gateCheck` or `proofs/check`.
 
-Sign in, then return to your app:
-
-```javascript
-import { getHostedCheckoutUrl } from '@proofable/sdk';
-
-window.location.href = getHostedCheckoutUrl({
-  intent: 'login',
-  returnUrl: 'https://app.example.com/auth/after-login',
-});
-```
-
-Stay on `proofable.me`:
+Stay on `proofable.me` (Proofable account sign-in only, not third-party app login):
 
 ```txt
 https://proofable.me/verify?intent=login&returnTo=/profile

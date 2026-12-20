@@ -93,9 +93,9 @@ const url = getHostedAgentCreateUrl({
 
 With **`identityQHash`**, Hosted Verify requests only permissions. The callback receives the new permission **`qHash`**, **`agentId`**, and **`agentWallet`**. Keep the identity **`qHash`** from step 1.
 
-Keep agent setup, login and gate checkout on separate URLs:
+Keep app sign-in, gate checkout, and agent setup on separate flows:
 
-- Login: **`intent=login&returnUrl=...`**
+- App sign-in: **`ProofableSignIn`** (OAuth 2.0 + PKCE, server-side, see [SDK authentication](../sdks/authentication))
 - Gate checkout: **`gateId=...&returnUrl=...`**
 - Agent setup: **`getHostedAgentCreateUrl(...)`**
 
