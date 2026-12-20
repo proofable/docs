@@ -22,7 +22,7 @@ window.location.assign(
 );
 ```
 
-`getHostedCheckoutUrl` takes one recipe per URL: `gateId` for a published gate, `intent: 'login'` for sign-in only, or `verifiers` (or `preset`) for direct checks. Shared options are `returnUrl`, `mode`, `origin`, and `oauthProvider`. `appId` and `billingWallet` are advanced sponsor options; omit them with `gateId`.
+`getHostedCheckoutUrl` takes one recipe per URL: `gateId` for a published gate, or `verifiers` (or `preset`) for direct checks. For third-party app sign-in, use `ProofableSignIn` (OAuth 2.0 + PKCE, server-side); see [SDK authentication](./authentication). Shared options are `returnUrl`, `mode`, `origin`, and `oauthProvider`. `appId` and `billingWallet` are advanced sponsor options; omit them with `gateId`.
 
 ### React
 

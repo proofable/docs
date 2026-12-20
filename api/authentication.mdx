@@ -1,6 +1,6 @@
 ---
 title: Authentication
-description: "Authenticate servers and apps to the Proofable API with OAuth, server keys, or wallet-signed requests."
+description: "Sign users into your app with ProofableSignIn (OAuth 2.0 + PKCE, server-side, client.me()), gate access with VerifyGate, or authenticate servers with npk_ keys."
 icon: fingerprint
 ---
 
@@ -8,16 +8,22 @@ Most products use Hosted Verify for people and a server key for backend calls. C
 
 | Need | Mechanism | Wallet code in your app |
 |------|-----------|---------------------------|
-| Sign-in for your app | Hosted Verify + `intent=login` + `returnUrl` | No |
+| Sign-in for your app | `ProofableSignIn` (OAuth 2.0 + PKCE, server-side) | No |
 | Access or checkout (default) | `VerifyGate` / Hosted Verify + `gateId` | No |
 | MCP client sign-in | OAuth 2.0 + PKCE | No |
 | Server automation as your profile | Bearer `npk_*` access key | No |
 | Server creates proofs for an approved user | App link + `verifyFromApp` | No |
 | Sign inside your page | SDK `verify` + `wallet` | Yes. Rare |
 
-## Hosted Verify (default)
+## Sign-in for your app (OAuth 2.0 + PKCE)
 
-Send people to `https://proofable.me/verify` ([Hosted Verify](../verification/hosted)). With a `gateId`, your credits cover the checks unless the listing charges visitors a price.
+Use `ProofableSignIn` from `@proofable/sdk` to sign users into your app, exchange the code on your server, and read the verified identity from `client.me()`. Never trust unsigned query parameters on a hosted verify redirect for login. See [Talk to your agent from any app](../agents/talk-to-an-agent#let-your-apps-users-talk-to-your-agent).
+
+Token exchange and `client.agentChat()` must run on your backend server rather than directly from third-party browser origins.
+
+## Hosted Verify (checks and gate checkout)
+
+Send people to `https://proofable.me/verify` ([Hosted Verify](../verification/hosted)) for proof creation or listing checkout with a `gateId`. With a `gateId`, your credits cover the checks unless the listing charges visitors a price.
 
 ## MCP OAuth
 
