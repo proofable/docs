@@ -25,6 +25,18 @@ Use `ownership-org-oauth` for work accounts. Its `expectedOrgDomain` field limit
 
 Store the proof ID from the `qHash` field and reuse it on later visits.
 
+To read the verified handle, have the person signed in with `ProofableSignIn` and read `me()` on your server instead of parsing proof fields:
+
+```javascript
+import { ProofableClient } from '@proofable/sdk';
+
+const person = new ProofableClient({ apiKey: tokens.accessToken });
+const who = await person.me();
+const github = who.linkedAccounts?.github; // { provider: 'github', handle: 'octocat', verified: true, verifiedAt: '...' }
+```
+
+A hosted social check started with a partner `returnUrl` also mints a link-readable proof, so both `me()` and `getProof(qHash)` return the handle; [Linked social accounts](/verification/ownership-social#read-the-verified-account) shows both reads.
+
 ## Verified handles
 
 Bind a handle to a wallet with `ownership-pseudonym`, then badge, link, and gate on the proof.

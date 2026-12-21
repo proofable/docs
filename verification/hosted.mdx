@@ -47,6 +47,8 @@ window.location.href = getHostedCheckoutUrl({
 
 After the redirect, read the proof ID from the `qHash` field in your callback URL and verify it server-side with `gateCheck` or `proofs/check`.
 
+For an `ownership-social` check, the proof is link-readable when you start the check with `returnUrl`: read the verified handle with `getProof(qHash)` or re-read `me()` (see [Linked social accounts](/verification/ownership-social#read-the-verified-account)).
+
 Stay on `proofable.me` (Proofable account sign-in only, not third-party app login):
 
 ```txt
