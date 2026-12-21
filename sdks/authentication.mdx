@@ -44,7 +44,7 @@ const person = new ProofableClient({ apiKey: tokens.accessToken });
 const who = await person.me();
 ```
 
-Local development supports loopback callbacks such as `http://localhost:3000/auth/callback` (RFC 8252). Token exchange and `agentChat()` run on your server.
+Local development supports loopback callbacks such as `http://localhost:3000/auth/callback` (RFC 8252). Token exchange and `agentChat()` run on your server. `who.linkedAccounts` lists the verified social accounts on the profile, keyed by provider, for example `who.linkedAccounts.github.handle`.
 
 ## VerifyGate (browser)
 

@@ -25,7 +25,32 @@ Send the user to Hosted Verify, then read the proof back:
 https://proofable.me/verify?verifiers=ownership-social&returnUrl=https://app.example.com/verified
 ```
 
-You get a proof ID in the `qHash` field. Store it and reuse it on later visits.
+You get a proof ID in the `qHash` field and the account that holds it in `walletAddress`.
+
+A check started with a partner `returnUrl` (any origin other than proofable.me) mints a link-readable (unlisted) proof: it does not appear in feeds or on the profile, and the app holding the `qHash` can read the verified provider and handle from it. A check started on proofable.me itself stays private to the owner.
+
+## Read the verified account
+
+Have the person signed in with [`ProofableSignIn`](/sdks/authentication) and read the verified account on your server with the latest `@proofable/sdk`. The same profile read works for every provider:
+
+```javascript
+import { ProofableClient } from '@proofable/sdk';
+
+const person = new ProofableClient({ apiKey: tokens.accessToken });
+const who = await person.me();
+const github = who.linkedAccounts?.github; // { provider: 'github', handle: 'octocat', verified: true, verifiedAt: '...' }
+```
+
+To verify a new account, send the person to Hosted Verify with `returnUrl`, then re-read `me()` on return. `linkedAccounts` is keyed by provider (`github`, `x`, `discord`, `linkedin`, `telegram`), and each entry carries `handle`, `verified` and `verifiedAt`. Use the `qHash` when you want to reuse the proof or read it again later:
+
+```javascript
+const proof = await person.getProof(qHash);
+const social = proof.data?.verifiedVerifiers?.find(
+  (v) => v.verifierId === 'ownership-social' && v.verified,
+)?.data; // { provider: 'github', handle: 'octocat', profileUrl: 'https://github.com/octocat', ... }
+```
+
+`getProof` returns the verifier data when the caller is the owner or the proof is link-readable (a hosted check with `returnUrl`). An unsigned read of a private proof returns only its status and verifier IDs, never the handle.
 
 ## Fields
 
