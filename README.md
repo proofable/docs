@@ -1,6 +1,6 @@
 # Proofable Docs
 
-Proofable is the portable proof layer for people, businesses and AI agents. Give agents identity, scoped access and proof of what they did, and add verification and reusable proof to your app.
+Proofable is the trust harness for AI agents and the people who run them: identity, memory, permissions, and proof in one profile. Give agents an owner and identity, shared context and memory, scoped permissions, and proof of what they did, and add verification and reusable proof to your app.
 
 Two things you can run with no account.
 
