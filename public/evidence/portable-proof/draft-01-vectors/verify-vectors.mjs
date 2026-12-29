@@ -6,7 +6,7 @@
  * 1. Exact SHA-256 digests of the save_report request and tool definitions.
  * 2. Canonical JSON + SHAKE-256 qHash of every envelope (Node built-in crypto).
  * 3. Detached EIP-191 signatures against the pinned test signer (via @proofable/sdk).
- * 4. Independent receiver appraisal assertions across all 12 vectors:
+ * 4. Independent receiver appraisal assertions across all 13 vectors:
  *    - Tool definition change (DENY vs STEP_UP policies reporting the same finding)
  *    - Same-expiry supersession (11:55 replacement preserving 12:00 expiry, stale at 12:01)
  *    - Must-fail unobserved authority (NOT_EVALUABLE, never ALLOW or REFUSE)
@@ -271,6 +271,7 @@ for (const vec of toolPack.vectors) {
   ];
   if (e.staleReason) checks.push([res.staleReason === e.staleReason, `staleReason=${res.staleReason} expected ${e.staleReason}`]);
   if (e.supersedes) checks.push([res.supersedes === e.supersedes, `supersedes=${res.supersedes} expected ${e.supersedes}`]);
+  if (e.effectiveLifecycleState) checks.push([res.effectiveLifecycleState === e.effectiveLifecycleState, `effectiveLifecycleState=${res.effectiveLifecycleState} expected ${e.effectiveLifecycleState}`]);
   const bad = checks.filter(([ok]) => !ok).map(([, msg]) => msg);
   if (bad.length > 0) fail(`tool:${vec.id} -> ${bad.join('; ')}`);
   else console.log(`PASS  tool:${vec.id} dispatch=${res.dispatchOutcome} defChanged=${res.definitionCheck.changed} verdict=${res.appraisalVerdict} effect=${res.targetEffect}`);
@@ -310,4 +311,4 @@ if (failures > 0) {
   console.error(`\nFAILED with ${failures} error(s).`);
   process.exit(1);
 }
-console.log(`\nALL 12 VECTORS AND 4 FIXTURE DIGESTS PASSED (${qHashOnly ? 'qHash + appraisal only' : 'full signature + qHash + appraisal'}).`);
+console.log(`\nALL 13 VECTORS AND 4 FIXTURE DIGESTS PASSED (${qHashOnly ? 'qHash + appraisal only' : 'full signature + qHash + appraisal'}).`);
