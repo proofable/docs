@@ -1,107 +1,79 @@
 ---
-title: "Pricing and Credits for AI Agent Controls and Verification"
+title: "Pricing"
 sidebarTitle: "Pricing"
-description: "Compare Proofable Free, Pro ($29.99/mo), and Enterprise credit plans. Reuse saved proofs at zero cost, run BYOK with zero markup, and cut memory tokens 11x."
+description: "Proofable pricing: Free with 500 credits a month, Pro at $29.99/mo with 15,000 credits, and Enterprise rollout pricing. Compare API limits, credits and hosted usage costs."
 icon: tags
 ---
 
-Start free with 500 monthly credits, $0 repeat proof checks on every plan, and zero token markup when you bring your own model key. Credits pay for new verifications, hosted AI models, background job runs, and the cloud computer. Sign-in, saved-proof checks, and the SDK and API work on every plan.
-
-## Why Proofable costs less at scale
-
-| Workload | Typical alternative | Proofable | Measured difference |
-|---|---|---|---|
-| Repeat identity or account checks (100 apps) | $50 to $150 paying $0.50 to $1.50 per vendor check | **$0 for repeat checks** after one proof | Up to **100x lower** repeat check cost |
-| Multi-agent handoffs | $0.078 per verified outcome redoing upstream work (15,743 tokens) | **$0.024 per verified outcome** checking the signed receipt (4.1 ms, 0 tokens, three-task sample) | **3.3x lower** cost in sample |
-| Agent memory retrieval | 479,623 tokens searching unstructured record chunks | **43,169 tokens** reading typed active records | **11.1x fewer tokens** and 2.7x faster |
-| Model calls with your own API keys (BYOK) | Per-token platform markups or seat locks | **0 Proofable token credits** on your own provider key | Direct provider cost only |
+Start free with 500 credits a month. Pro adds 15,000 credits, advanced AI models and 4× the API throughput. Enterprise is a scoped rollout with agreed capacity, support and invoice billing. Compare every limit on [proofable.me/pricing](https://proofable.me/pricing).
 
 ## Plans
 
-Individuals start self-serve on Free or Pro ($29.99/month). Engineering, security, and finance teams rolling out shared agent governance start with a scoped [Partner Pilot](https://proofable.me/pilot) on one live workflow and expand into an annual Enterprise agreement as workspaces, agent volume, and audit coverage grow.
+| | Free | Pro | Enterprise |
+|---|---|---|---|
+| Price | \$0 | \$29.99 per month | Custom |
+| Monthly credits | 500 | 15,000 | Custom |
+| API requests per minute | 60 | 240 | 600 |
+| New proofs per minute | 30 | 120 | 300 |
+| Advanced AI models | Not included | Included | Included |
+| Hosted cloud computer | Included | Included | Included |
+| Your own model key | \$0 token credits | \$0 token credits | \$0 token credits |
+| Checking a saved proof | \$0 | \$0 | \$0 |
+| Payment | No card | Card, monthly | Invoice by agreement |
+| Support | Docs and self-serve | Email, one business day | Dedicated rollout team |
 
-| Plan | Price | Credits per month | API calls | New proofs | Start |
-|---|---|---|---|---|---|
-| **Free** | Free | 500 | 60 per minute | 30 per minute | [Start free](https://proofable.me/verify?intent=login) |
-| **Pro** | \$29.99 a month | 15,000 | 240 per minute | 120 per minute | [Start Pro](https://proofable.me/profile?tab=credits) |
-| **Enterprise** | Custom | 500,000+ by agreement | 600 per minute | 300 per minute | [Contact sales](https://proofable.me/contact?topic=Enterprise) |
+Every plan includes hosted sign-in, reusable proofs, background jobs and scheduled runs, a hosted cloud computer, and running any model on your own key with \$0 Proofable token credits.
 
-**Pro adds** the hosted AI [Advanced tier](/jobs) at its own token rate (below), a larger monthly credit allowance and 4× the API call and new-proof budgets.
+## Free
 
-**Enterprise adds** a 500,000-credit monthly allowance and 10× the API call and new-proof budgets, set by agreement with the Proofable team. [Enterprise](/enterprise)
+\$0/month. Try your first agent workflow without a card.
 
-## Included on every plan
+- 500 credits a month
+- 60 API requests and 30 new proofs a minute
+- Hosted cloud computer, background jobs and scheduled runs
+- Docs and self-serve support
 
-Hosted sign-in and profile, Hosted Verify and reusable proofs, agent identity and permission proofs, the Proof Graph, agent composing with your own model key, hosted AI on the Default tier, jobs in the background or on a schedule, and the hosted computer.
+[Start free](https://proofable.me/verify?intent=login)
 
-## What a job costs
+## Pro
 
-| Part | Credits |
-|---|---|
-| Each run, on any model or key | 1 |
-| Hosted AI, Default tier | 150 per 1M input tokens, 30 per 1M cached input, 500 per 1M output |
-| Hosted AI, Advanced tier (Pro and above) | 1,200 per 1M input tokens, 240 per 1M cached input, 4,000 per 1M output |
-| Your own model key | 0 for tokens |
-| Hosted computer or job machine | 2 per vCPU for each started minute: the browser computer is 2 vCPUs (4 a minute), a job's own machine is 4 vCPUs (8 a minute) |
+\$29.99/month, billed monthly. For builders running agents regularly.
 
-## What a tool call costs
+- 15,000 credits a month
+- 240 API requests and 120 new proofs a minute
+- Advanced AI models included
+- Email support, one business day
 
-Signing in, checking a saved proof, and reading your own profile, proofs, agents and jobs are free. Creating a proof is charged as a check below. When chat or a job reaches another service, each call is metered:
+[Start Pro](https://proofable.me/profile?tab=credits)
 
-| Call | Credits |
-|---|---|
-| Web search | 1 |
-| Read a page | 1 |
-| Run a connected-app action | 2 |
-| Run a tool on a saved remote MCP server | 1 |
-| Call a provider with your saved key | 0 |
+## Enterprise
 
-Same price on a hosted model or your own key. A job started over MCP is charged as a job above; a job browser time is charged as the hosted computer. [MCP tools](/mcp/tools) lists the 18 tools a connection serves.
+Custom pricing. For security reviews and production scale.
 
-## What checks cost
+- Capacity agreed with your team
+- 600 API requests and 300 new proofs a minute
+- Private cloud or VPC deployment options
+- Rollout scoped with our team, support terms and invoice billing by agreement
+
+[Talk to us](https://proofable.me/contact?topic=Enterprise)
+
+## Usage and billing
 
 One credit lists at \$0.0025.
 
-| Action | Credits | Price |
-|---|---|---|
-| Sign in | 0 | Free |
-| Check an existing proof | 0 | Free |
-| Create and save a new proof | 1+ | From \$0.0025 |
+- **Hosted runs:** 1 credit to start a run, plus hosted model tokens, computer time and billable tools. Tokens on your own model key cost \$0 in Proofable credits; your provider bills you directly.
+- **Hosted cloud computer:** 2 credits per vCPU for each started minute. The standard computer is 2 vCPUs at 4 credits a minute. Ten minutes uses 40 credits, or \$0.10 at the top-up rate, excluding models and tools.
+- **Saved-proof checks, sign-in and your profile reads:** \$0 on every plan.
+- **New proofs:** cost depends on the checks you select. The price is shown before a billable run; the API quote returns the amount for the requested check and add-ons.
 
-Checking a saved proof is free and rate-limited per plan. You pay only when you create a new proof. Its
-cost depends on the verifier, and the price is shown before a billable verification runs.
-`GET https://api.proofable.me/api/v1/payments/pricing` returns the credit cost of every check.
+Card top-ups start at \$5 for 2,000 credits. Purchased credits never expire and are kept separate from the monthly allowance. Monthly allowances reset on the 1st of each month (UTC). When your balance is too low for a billable action, add credits or pay the quoted amount for a supported API request.
 
-## Top-ups
+## Rate limits
 
-Buy credits at any time from [your profile](https://proofable.me/profile?tab=credits). Top-ups start at 2,000 credits (\$5). Suggested packs are 5,000 and 10,000 credits. Purchased credits never expire.
+API call and new-proof budgets scale with your plan from a 60/min and 30/min Free baseline: Pro is 4×, Enterprise is 10×. Sign-in and status reads use separate limits. See [Rate limits](/api/rate-limits) for the full table and retry headers.
 
-## Who pays
+## Questions
 
-| Option | Who pays | Use it for |
-|---|---|---|
-| Sponsored usage | Your app | Keep checks inside your product. |
-| Listing checkout | The user | Paid content, services, or access. |
-| Pay per call | The caller | Agents and APIs that pay for each request with [x402](/gates/pay-per-call). |
-
-### Charge visitors
-
-Turn on visitor checkout in the gate's pricing step. For card payments, connect a payout account once under [Payouts](https://proofable.me/profile?tab=credits). Until payouts are connected, paid gates accept USDC only. Payment runs after verification by default. On card sales, the seller receives 90% and Proofable keeps 10%. Proofable pays the card processing. [Gate checkout](/gates/checkout)
-
-## Agent setup
-
-Agent setup creates two separately signed proofs. Each is billed to its signer unless a validated sponsor or pay-per-call proof applies.
-
-| Step | Default payer |
-|---|---|
-| The agent signs `agent-identity` | The agent's account |
-| The owner signs `agent-delegation` | The approving account |
-| Your server signs with its own profile | Your builder profile |
-| A valid sponsor grant | The sponsoring organization |
-| A valid pay-per-call proof | The caller that paid |
-
-## When credits run out
-
-Signed in, a billable call returns `402` with your balance and a link to add credits. Signed out, it returns a quote. Pay it with [x402](/gates/pay-per-call) and retry with the `PAYMENT-SIGNATURE` header.
-
-Per-plan request limits are in [Rate limits](/api/rate-limits).
+- **Do my agents run when my computer is off?** Yes. Jobs and schedules run on the hosted cloud computer on every plan.
+- **Can I bring my own model key?** Yes. Any plan can run a model on your own key with \$0 Proofable token credits.
+- **How do I cancel?** Cancel from your account. The plan stays active until the end of the billing period, and the account returns to the Free allowance. Your proofs, profile and listings remain.
