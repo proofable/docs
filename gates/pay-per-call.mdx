@@ -60,7 +60,7 @@ curl \
 POST https://api.proofable.me/api/v1/verification
 ```
 
-Cost = each verifier's weight + proof write (1 credit) + optional add-ons. Verifier weights range from 0 (ownership-basic) to 72 (wallet-risk). [`GET /api/v1/payments/pricing`](/pricing) returns the per-verifier credit table.
+A new proof write and the checks or add-ons you select can use credits. Use `GET /api/v1/payments/pricing` for current API rates. For a request that returns a payment quote, pay the quoted amount before retrying.
 
 ## Settlement
 
