@@ -250,6 +250,39 @@
       }
     },
     {
+      "id": "case_a_cleared_one_ms_before_expiry_dispatched_at_expiry",
+      "description": "Replacement approval decision cleared 1 ms before 12:00 UTC but dispatched at 12:00:00.000 UTC; the record remains ALLOW while the appraisal at dispatch is STALE (grant_expired).",
+      "appraisalTimeMs": 1798545600000,
+      "envelope": {
+        "did": "did:pkh:eip155:8453:0x2682f1afa9e879dcea444d8d93895c4bcbf55076",
+        "walletAddress": "0x2682f1afa9e879dcea444d8d93895c4bcbf55076",
+        "verifierIds": [
+          "ownership-basic"
+        ],
+        "data": {
+          "content": "{\"version\":2,\"kind\":\"agent-job-authority-decision\",\"action\":\"tools/call\",\"tool\":\"save_report\",\"principal\":\"0x0000000000000000000000000000000000000001\",\"agentId\":\"report-assistant\",\"agentWallet\":\"0x0000000000000000000000000000000000000002\",\"approvalDecisionQHash\":\"0x767a81c3519400fc7f2e2f3f0be77e3c7bd1182e618468f6796c12ef51759989\",\"supersedes\":\"0xeeb9141e3d656d90a31be8e0770cca4ab54912c5217e0b3a6c218bfdf0455cd0\",\"renewalType\":\"correction\",\"preserveOriginalExpiry\":true,\"argsDigest\":\"c5f8d9eeb55c841fc72fc05de896fc79c8fd7ce23d16b5de53c977c5f78fd038\",\"definitionDigestAtApproval\":\"dde3ebd55b326600c7ddffb7955eccba6e71c56f82982cfb98d16e93de1994f7\",\"definitionDigestAtDispatch\":\"dde3ebd55b326600c7ddffb7955eccba6e71c56f82982cfb98d16e93de1994f7\",\"definitionChanged\":false,\"outcome\":\"ALLOW\",\"reason\":null,\"evidenceState\":\"established\",\"lifecycleState\":\"active\",\"statusReadAtMs\":1798545595000,\"maxStatusAgeMs\":60000,\"grant\":{\"expiresAt\":1798545600000},\"effect\":\"unknown\"}"
+        },
+        "signedTimestamp": 1798545599999,
+        "chainId": 8453,
+        "signatureMethod": "eip191",
+        "qHash": "0x5d8a9723de0da1a6245896113a23644480e2606fcb79bc33a756059427100a2d",
+        "signature": "0x1ba46bdc2ed4c8e2faa37f2d53f77c6d6d25b2da92536e45ea3759794d1faf87118eb5651acc1a13553df4ed6ef203bc5ce2c1b61cfdac0d6e9dda3f238e91831c"
+      },
+      "expected": {
+        "valid": true,
+        "dispatchOutcome": "ALLOW",
+        "definitionChanged": false,
+        "definitionStatus": "unchanged",
+        "effectiveEvidenceState": "stale",
+        "effectiveLifecycleState": "expired",
+        "staleReason": "grant_expired",
+        "supersedes": "0xeeb9141e3d656d90a31be8e0770cca4ab54912c5217e0b3a6c218bfdf0455cd0",
+        "expiresAt": 1798545600000,
+        "appraisalVerdict": "STALE",
+        "targetEffect": "unknown"
+      }
+    },
+    {
       "id": "case_missing_definition",
       "description": "Dispatch definition unavailable; stops execution without misreporting a mismatch or positive withdrawal.",
       "appraisalTimeMs": 1798545240000,

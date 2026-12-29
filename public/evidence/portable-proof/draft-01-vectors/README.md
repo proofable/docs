@@ -31,11 +31,12 @@ Scenario based on the public `save_report` example in [draft-schrock-human-autho
 | `case_b_exfil_deny` | Case B adds external email `partner@example.invalid` | `DENY` | `true` | `REFUSE` | `none` |
 | `case_a_after_renewal_1156` | Replacement approval at 11:55 superseding original, keeping 12:00 UTC expiry, appraised at 11:56 | `ALLOW` | `false` | `ALLOW` | `unknown` |
 | `case_a_after_expiry_1201` | Same signed envelope appraised at 12:01 UTC without re-signing | `ALLOW` | `false` | `STALE` (`grant_expired`) | `unknown` |
+| `case_a_cleared_one_ms_before_expiry_dispatched_at_expiry` | Recorded `ALLOW` at 11:59:59.999 UTC, dispatched at 12:00:00.000 UTC | `ALLOW` | `false` | `STALE` (`grant_expired`) | `unknown` |
 | `case_missing_definition` | Dispatch definition unavailable | `DENY` | `null` | `NOT_EVALUABLE` | `none` |
 
 ## Suite 2: Authority evidence state (must-fail conformance vectors)
 
-Every envelope below carries a valid `qHash` and a valid detached EIP-191 signature from the pinned test signer (`0x70997970c51812dc3a010c7d01b50e0d17dc79c8`).
+Every envelope below carries a valid `qHash` and a valid detached EIP-191 signature from the pinned test signer (`0x2682f1afa9e879dcea444d8d93895c4bcbf55076`).
 
 | Vector ID | Authority evidence | Dispatch outcome | Expected receiver appraisal | Forbidden verdicts |
 | --- | --- | --- | --- | --- |
@@ -47,6 +48,6 @@ Every envelope below carries a valid `qHash` and a valid detached EIP-191 signat
 
 ## Scope and non-claims
 
-- All envelopes in this directory are signed by a publicly disclosed deterministic test key (`0x70997970c51812dc3a010c7d01b50e0d17dc79c8`, Hardhat test account #1) for reproducible offline verification. It is not a production Proofable signing key.
+- All envelopes in this directory are signed by a deterministic public test key (`0x2682f1afa9e879dcea444d8d93895c4bcbf55076`, generated for these fixture suites) for reproducible offline verification. It is not a production Proofable signing key.
 - These vectors test offline envelope integrity and receiver appraisal semantics. They do not claim third-party conformance, certification, or downstream target execution state.
 - The historical AAIF authority-at-dispatch packet (`public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2`) remains pinned and unchanged.
