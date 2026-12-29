@@ -1,0 +1,4 @@
+dcccab4141a718f4869b528cd7ac890a3f30adff1c2fbd310a0fc70c3f0c3aee  README.md
+659a98c743f5f7f886c90908f4d2342e9cf1d5811a9e76dc3ce365e56aa1b059  authority-evidence-state-vectors.json
+c20c4d6ab1939f15594e96b0b5c6cad5b9e57ee3e37c83761fbf96800979448f  save-report-appendix-c-vectors.json
+d3e9cf739649b9e488e7b66900f6ca8e92dd67bd052c0b59969bb1a3a18567a6  verify-vectors.mjs

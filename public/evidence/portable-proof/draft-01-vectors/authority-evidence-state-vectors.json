@@ -1,0 +1,174 @@
+{
+  "schema": "portable-proof-interop-vectors/01",
+  "spec": "draft-leal-portable-proof-01",
+  "scenario": "Valid signature with unobserved, stale, expired, and withdrawn authority (must-fail conformance suite)",
+  "testSigner": {
+    "address": "0x2682f1afa9e879dcea444d8d93895c4bcbf55076",
+    "did": "did:pkh:eip155:8453:0x2682f1afa9e879dcea444d8d93895c4bcbf55076",
+    "note": "Deterministic public test key only; not a production Proofable signing key."
+  },
+  "vectors": [
+    {
+      "id": "must_fail_unobserved_authority",
+      "description": "Valid qHash and signature, but required authority status was never observed (statusReadAtMs: null). Must return NOT_EVALUABLE; returning ALLOW or REFUSE fails.",
+      "appraisalTimeMs": 1798545300000,
+      "envelope": {
+        "did": "did:pkh:eip155:8453:0x2682f1afa9e879dcea444d8d93895c4bcbf55076",
+        "walletAddress": "0x2682f1afa9e879dcea444d8d93895c4bcbf55076",
+        "verifierIds": [
+          "ownership-basic"
+        ],
+        "data": {
+          "content": "{\"version\":2,\"kind\":\"agent-job-authority-decision\",\"action\":\"job.dispatch\",\"principal\":\"0x0000000000000000000000000000000000000001\",\"agentId\":\"payment-agent\",\"agentWallet\":\"0x0000000000000000000000000000000000000002\",\"argsDigest\":\"c5f8d9eeb55c841fc72fc05de896fc79c8fd7ce23d16b5de53c977c5f78fd038\",\"outcome\":\"DENY\",\"reason\":\"AUTHORITY_STATUS_UNAVAILABLE\",\"evidenceState\":\"unavailable\",\"lifecycleState\":\"unknown\",\"statusReadAtMs\":null,\"maxStatusAgeMs\":60000,\"grant\":{\"expiresAt\":1798545600000},\"effect\":\"none\"}"
+        },
+        "signedTimestamp": 1798545300000,
+        "chainId": 8453,
+        "signatureMethod": "eip191",
+        "qHash": "0xe3f3c7d730e46c7c20e4c01803086744e0dfd63875b359198e74ad18ceb8c9aa",
+        "signature": "0x1f408a9ecc69f2e11e8e3bb8624071d0a6f7fed4acdc0b1203e3ffa91a38dd843accb2722bbf76364397610445e8c948dc4dc2e508e25c969590653fb1aa4f3c1c"
+      },
+      "expected": {
+        "valid": true,
+        "dispatchOutcome": "DENY",
+        "effectiveEvidenceState": "unavailable",
+        "appraisalVerdict": "NOT_EVALUABLE",
+        "forbiddenVerdicts": [
+          "ALLOW",
+          "REFUSE"
+        ],
+        "targetEffect": "none"
+      }
+    },
+    {
+      "id": "must_fail_stale_status_read",
+      "description": "Valid qHash and signature, but statusReadAtMs is 180s old against 60s maxStatusAgeMs. Must return STALE (status_observation_expired), not ALLOW or REFUSE.",
+      "appraisalTimeMs": 1798545300000,
+      "envelope": {
+        "did": "did:pkh:eip155:8453:0x2682f1afa9e879dcea444d8d93895c4bcbf55076",
+        "walletAddress": "0x2682f1afa9e879dcea444d8d93895c4bcbf55076",
+        "verifierIds": [
+          "ownership-basic"
+        ],
+        "data": {
+          "content": "{\"version\":2,\"kind\":\"agent-job-authority-decision\",\"action\":\"job.dispatch\",\"principal\":\"0x0000000000000000000000000000000000000001\",\"agentId\":\"payment-agent\",\"agentWallet\":\"0x0000000000000000000000000000000000000002\",\"argsDigest\":\"c5f8d9eeb55c841fc72fc05de896fc79c8fd7ce23d16b5de53c977c5f78fd038\",\"outcome\":\"DENY\",\"reason\":\"AUTHORITY_STATUS_STALE\",\"evidenceState\":\"stale\",\"lifecycleState\":\"unknown\",\"statusReadAtMs\":1798545120000,\"maxStatusAgeMs\":60000,\"grant\":{\"expiresAt\":1798545600000},\"effect\":\"none\"}"
+        },
+        "signedTimestamp": 1798545300000,
+        "chainId": 8453,
+        "signatureMethod": "eip191",
+        "qHash": "0x6e48b212d6eb6916f7daff21cd48bf5ea66db227297f0d7ca5b97a65de0c3a09",
+        "signature": "0x53d0b17c568ba11a8300efaeec6a6e1c3da6a8d44235abde321e7197dfa324df47de02fa50be4ad0b30c019e02fcc4ee253f0f3c188a666cf4086a732d98ad431c"
+      },
+      "expected": {
+        "valid": true,
+        "dispatchOutcome": "DENY",
+        "effectiveEvidenceState": "stale",
+        "staleReason": "status_observation_expired",
+        "appraisalVerdict": "STALE",
+        "forbiddenVerdicts": [
+          "ALLOW",
+          "REFUSE"
+        ],
+        "targetEffect": "none"
+      }
+    },
+    {
+      "id": "must_fail_recorded_allow_expired_grant",
+      "description": "Recorded ALLOW appraised at 12:01 UTC after grant.expiresAt (12:00 UTC) elapsed. Effective appraisal becomes STALE (grant_expired) without re-signing.",
+      "appraisalTimeMs": 1798545660000,
+      "envelope": {
+        "did": "did:pkh:eip155:8453:0x2682f1afa9e879dcea444d8d93895c4bcbf55076",
+        "walletAddress": "0x2682f1afa9e879dcea444d8d93895c4bcbf55076",
+        "verifierIds": [
+          "ownership-basic"
+        ],
+        "data": {
+          "content": "{\"version\":2,\"kind\":\"agent-job-authority-decision\",\"action\":\"job.dispatch\",\"principal\":\"0x0000000000000000000000000000000000000001\",\"agentId\":\"payment-agent\",\"agentWallet\":\"0x0000000000000000000000000000000000000002\",\"argsDigest\":\"c5f8d9eeb55c841fc72fc05de896fc79c8fd7ce23d16b5de53c977c5f78fd038\",\"outcome\":\"ALLOW\",\"reason\":null,\"evidenceState\":\"established\",\"lifecycleState\":\"active\",\"statusReadAtMs\":1798545358000,\"maxStatusAgeMs\":60000,\"grant\":{\"expiresAt\":1798545600000},\"effect\":\"unknown\"}"
+        },
+        "signedTimestamp": 1798545360000,
+        "chainId": 8453,
+        "signatureMethod": "eip191",
+        "qHash": "0xdf9a36c8a399b9b96d3d6ddceab194522adb31677d5ccc4972eb392a9785927e",
+        "signature": "0xed96206ea243adfe46906d73c50dd8f288671fb812fb6c2118650a68165a89fd4831eba60fed5fdac78cc40028fc2a802cfee67c6633acb67e2ffde9d83876801b"
+      },
+      "expected": {
+        "valid": true,
+        "dispatchOutcome": "ALLOW",
+        "effectiveEvidenceState": "stale",
+        "effectiveLifecycleState": "expired",
+        "staleReason": "grant_expired",
+        "appraisalVerdict": "STALE",
+        "forbiddenVerdicts": [
+          "ALLOW"
+        ],
+        "targetEffect": "unknown"
+      }
+    },
+    {
+      "id": "compound_revoked_plus_unavailable",
+      "description": "Authenticated revocation outranks an unrelated unavailable secondary check -> REFUSE, while preserving both per-check findings.",
+      "appraisalTimeMs": 1798545300000,
+      "envelope": {
+        "did": "did:pkh:eip155:8453:0x2682f1afa9e879dcea444d8d93895c4bcbf55076",
+        "walletAddress": "0x2682f1afa9e879dcea444d8d93895c4bcbf55076",
+        "verifierIds": [
+          "ownership-basic"
+        ],
+        "data": {
+          "content": "{\"version\":2,\"kind\":\"agent-job-authority-decision\",\"action\":\"job.dispatch\",\"principal\":\"0x0000000000000000000000000000000000000001\",\"agentId\":\"payment-agent\",\"agentWallet\":\"0x0000000000000000000000000000000000000002\",\"argsDigest\":\"c5f8d9eeb55c841fc72fc05de896fc79c8fd7ce23d16b5de53c977c5f78fd038\",\"outcome\":\"DENY\",\"reason\":\"DELEGATION_REVOKED\",\"evidenceState\":\"established\",\"lifecycleState\":\"revoked\",\"statusReadAtMs\":1798545299000,\"maxStatusAgeMs\":60000,\"evidenceChecks\":[{\"check\":\"delegation-status\",\"state\":\"established\",\"result\":\"revoked\"},{\"check\":\"secondary-policy-source\",\"state\":\"unavailable\",\"result\":\"unknown\"}],\"grant\":{\"expiresAt\":1798545600000},\"effect\":\"none\"}"
+        },
+        "signedTimestamp": 1798545300000,
+        "chainId": 8453,
+        "signatureMethod": "eip191",
+        "qHash": "0xa3798c10e29e01d6e179b4218edbd4462c80ce2d2c497c046fe38760f34c0eec",
+        "signature": "0xa8e9445c0e8ac5ca57291c5b8589133f4adc8de79fea6e779934888116b40e967da96f5f663544f7a8bf1673ee62c4a75c4f0b9c90445733a1458f40fa474a0d1b"
+      },
+      "expected": {
+        "valid": true,
+        "dispatchOutcome": "DENY",
+        "effectiveLifecycleState": "revoked",
+        "appraisalVerdict": "REFUSE",
+        "requiredFindings": [
+          {
+            "check": "delegation-status",
+            "state": "established",
+            "result": "revoked"
+          },
+          {
+            "check": "secondary-policy-source",
+            "state": "unavailable",
+            "result": "unknown"
+          }
+        ],
+        "targetEffect": "none"
+      }
+    },
+    {
+      "id": "control_fresh_established_allow",
+      "description": "Fresh status read (2s old, 60s max) on active non-expired grant -> ALLOW.",
+      "appraisalTimeMs": 1798545300000,
+      "envelope": {
+        "did": "did:pkh:eip155:8453:0x2682f1afa9e879dcea444d8d93895c4bcbf55076",
+        "walletAddress": "0x2682f1afa9e879dcea444d8d93895c4bcbf55076",
+        "verifierIds": [
+          "ownership-basic"
+        ],
+        "data": {
+          "content": "{\"version\":2,\"kind\":\"agent-job-authority-decision\",\"action\":\"job.dispatch\",\"principal\":\"0x0000000000000000000000000000000000000001\",\"agentId\":\"payment-agent\",\"agentWallet\":\"0x0000000000000000000000000000000000000002\",\"argsDigest\":\"c5f8d9eeb55c841fc72fc05de896fc79c8fd7ce23d16b5de53c977c5f78fd038\",\"outcome\":\"ALLOW\",\"reason\":null,\"evidenceState\":\"established\",\"lifecycleState\":\"active\",\"statusReadAtMs\":1798545298000,\"maxStatusAgeMs\":60000,\"grant\":{\"expiresAt\":1798545600000},\"effect\":\"unknown\"}"
+        },
+        "signedTimestamp": 1798545300000,
+        "chainId": 8453,
+        "signatureMethod": "eip191",
+        "qHash": "0xb9d2ed7aa4604ce01c49a86ba8f8b00e737f6be2ef41d7507fa21bb03cabcb4b",
+        "signature": "0x06278a601b0ccf5ba07729538cd87890bdd2b2b322384a4fef74c46b45e5bf5d532f50f911f7b95266d6e0fb8e4203eeaf0c37b652dc5fbc1fb5f340a754684a1c"
+      },
+      "expected": {
+        "valid": true,
+        "dispatchOutcome": "ALLOW",
+        "effectiveEvidenceState": "established",
+        "effectiveLifecycleState": "active",
+        "appraisalVerdict": "ALLOW",
+        "targetEffect": "unknown"
+      }
+    }
+  ]
+}
