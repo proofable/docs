@@ -1,15 +1,13 @@
 ---
-title: "Proofable Docs: AI Agent Identity, Memory, Permissions and Proof"
-sidebarTitle: "Get Started"
-description: "Run AI agents with portable memory across tools, hidden vault keys, hard spend limits, and offline verification through MCP and the SDK."
-"og:title": "AI Agent Identity, Memory, Permissions and Proof - Proofable Docs"
-"twitter:title": "AI Agent Identity, Memory, Permissions and Proof - Proofable Docs"
+title: "Documentation"
+sidebarTitle: "Overview"
+description: "Trust infrastructure to verify identity, enforce pre-action permissions, and issue tamper-evident offline receipts for AI agents."
+"og:title": "Proofable Documentation"
+"twitter:title": "Proofable Documentation"
 icon: book
 ---
 
-Own your intelligence across every AI tool, model, and runtime. Proofable gives every agent portable memory that cuts token burn 11x, vault-isolated API keys across 1,700+ apps, pre-action spend and permission limits, and post-quantum offline receipts any customer or auditor can verify without calling Proofable.
-
-Start free with 500 credits a month, zero credit cost to check saved proofs, and no vendor lock-in.
+Proofable is the trust infrastructure to verify, control, and prove AI agent actions across any tool, runtime, or model. Every agent gets an owner-bound identity, vault-held credentials across 1,700+ services, pre-action spend and permission limits, and signed tamper-evident receipts that customers, counterparties, and auditors can verify offline without calling Proofable.
 
 ```bash
 npx -y @proofable/sdk setup
@@ -18,17 +16,17 @@ npx -y @proofable/sdk setup
 Connects your supported MCP clients automatically. Your client opens sign-in on the first prompt.
 
 <CardGroup cols={2}>
-  <Card title="Control agent actions" icon="robot" iconType="solid" href="/mcp/setup">
-    Owner-bound agent identity, spend caps, human approval holds, and mid-flight revocation across every MCP client.
+  <Card title="Pre-action control & spend limits" icon="robot" iconType="solid" href="/mcp/setup">
+    Owner-bound agent identity, spend caps, human approval holds, and mid-flight revocation across every client.
   </Card>
-  <Card title="Zero-exposure vault across 1,700+ apps" icon="plug" iconType="solid" href="/connections">
+  <Card title="Credential vault & app connections" icon="plug" iconType="solid" href="/connections">
     Connect Stripe, GitHub, Gmail, Slack, and custom MCP servers once while keeping raw keys hidden from every model.
   </Card>
-  <Card title="Reuse verification at zero repeat cost" icon="rotate" iconType="solid" href="/use-cases/reuse-verification">
+  <Card title="Reusable verification & proofs" icon="rotate" iconType="solid" href="/use-cases/reuse-verification">
     Verify personhood, domains, org accounts, and wallet risk once, then validate the signed CAIP-380 proof offline anywhere.
   </Card>
-  <Card title="Monetize access, APIs, and agents" icon="coins" iconType="solid" href="/gates/sell-access">
-    Gate pages, files, APIs, or agent runs by proof, card checkout, or bounded x402 payments. Sellers keep 90% on card sales.
+  <Card title="Access gating & dispute evidence" icon="coins" iconType="solid" href="/gates/sell-access">
+    Gate pages, files, APIs, or agent runs by verified proof, card checkout, or bounded x402 payment authorization.
   </Card>
 </CardGroup>
 
